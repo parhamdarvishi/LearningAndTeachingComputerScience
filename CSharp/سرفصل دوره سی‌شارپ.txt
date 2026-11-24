@@ -1,0 +1,389 @@
+﻿================================================================================
+                    سرفصل دوره جامع سی‌شارپ (C# Pro)
+                  مدرس: پرهام درویشی (Parham Darvishi)
+================================================================================
+
+این فایل، تجمیع «سرفصل ۸ جلسه‌ای» و «جدول ۱۵ موضوعی با زمان‌بندی»
+دوره جامع سی‌شارپ است. در انتهای هر عنوان، فصل‌های متناظر در جزوه
+(فولدر CSharp) ذکر شده تا هر سرفصل دقیقاً به محتوای آموزشی وصل باشد.
+
+
+--------------------------------------------------------------------------------
+بخش اول: نمای کلی دوره (At a Glance)
+--------------------------------------------------------------------------------
+
+سطح دوره      : مقدماتی تا پیشرفته (Beginner -> Advanced / Professional)
+پیش‌نیاز        : آشنایی مقدماتی با کامپیوتر و منطق برنامه‌نویسی
+زبان و پلتفرم : C# و .NET (امروز .NET 8/9) با تمرکز بر برنامه‌نویسی دسکتاپ
+                (Windows Forms) و کار با پایگاه داده (ADO.NET / EF)
+سبک برگزاری   : کلاس حضوری/آنلاین + کدنویسی زنده (Live Coding)
+                + تمرین هفتگی + پروژه پایانی
+ارزیابی        : تمرین‌ها (30٪) + آزمون میان‌دوره (20٪)
+                + پروژه پایانی (40٪) + مشارکت و حضور (10٪)
+
+مدت کل دوره   : حدود 32 ساعت آموزش فعال
+                (جمع زمان‌بندی 15 موضوعِ بخش سوم + 2 ساعت جمع‌بندی و پروژه)
+
+مدت هر جلسه   : 4 ساعت (2 ساعت تئوری + 2 ساعت عملی و آزمایشگاه)
+
+
+--------------------------------------------------------------------------------
+بخش دوم: نقشه ۸ جلسه‌ای دوره (Session Plan)
+--------------------------------------------------------------------------------
+
+جلسه 1 | معرفی سی‌شارپ (Introducing C#)
+         + نحوه نوشتن برنامه در C# (Writing a C# Program)
+         + متغیرها و عبارات (Variables and Expressions)
+         فصل‌های متناظر: 01, 02, 38
+
+جلسه 2 | کنترل جریان برنامه (Flow Control)
+         + توابع و ماژول‌ها (Functions)
+         + مبانی برنامه‌نویسی دسکتاپ (Basic Desktop Programming)
+         فصل‌های متناظر: 01, 12, 15, 34, 42
+
+جلسه 3 | اشکال‌زدایی و مدیریت خطاها (Debugging and Error Handling)
+         + نوع‌های مقداری در برابر نوع‌های ارجاعی و تبدیل انواع (Consume Types)
+         فصل‌های متناظر: 05, 32, 33, 38, 42
+
+جلسه 4 | مقدمه‌ای بر برنامه‌نویسی شی‌گرا (Introduction to OOP)
+         چهار ستون OOP + کلاس و آبجکت + سازنده‌ها
+         فصل‌های متناظر: 04, 05, 06, 07, 08, 09, 11, 17, 18
+
+جلسه 5 | ارث‌بری، پلی‌مورفیسم، انتزاع و کپسوله‌سازی در عمل
+         + طراحی و پیاده‌سازی سلسله‌مراتب کلاس و اینترفیس
+         + مدیریت چرخه عمر آبجکت (IDisposable / GC)
+         فصل‌های متناظر: 09, 11, 13, 14, 22, 23, 35, 41, 43
+
+جلسه 6 | مجموعه‌ها (Collections) و کار با رشته‌ها (Strings)
+         + کار با فایل و استریم (I/O)
+         + رویدادها و Delegate ها (Events & Callbacks)
+         فصل‌های متناظر: 25, 26, 27, 31, 37, 40, 41
+
+جلسه 7 | برنامه‌نویسی بصری (Windows Forms):
+         فرم، کنترل‌ها، کنترل‌های گروه‌بندی، لیست‌ها و کنترل‌های پیشرفته
+         + اعتبارسنجی ورودی کاربر (Validating User Inputs)
+         فصل‌های متناظر: 01 + تمرین عملی WinForms
+
+جلسه 8 | کار با پایگاه داده (ADO.NET / Entity Framework)
+         + پرسش‌های مصاحبه و مرور (Interview Questions)
+         فصل‌های متناظر: Ado.net (01..11) + Entity Framework + 39, 44
+
+> هر جلسه با «مرور سریع جلسه قبل» (15 دقیقه) و «آزمونک عملی» پایان می‌یابد.
+> ترتیب جلسات به‌گونه‌ای است که هر سرفصل پیش‌نیاز، قبل از سرفصل بعدی
+> تدریس شود (پیشرفت از ساده به پیچیده).
+
+
+--------------------------------------------------------------------------------
+بخش سوم: جزئیات کامل سرفصل‌ها با زمان‌بندی
+--------------------------------------------------------------------------------
+
+### 1) پیاده‌سازی جریان برنامه (Implement Program Flow)
+مدت: 60 دقیقه
+• پیمایش (Iterate) روی آیتم‌های مجموعه‌ها (collections) و آرایه‌ها (arrays)
+  - حلقه‌های for، foreach، while و do-while
+  - break / continue / return
+• تصمیم‌گیری در برنامه با switch و if/then
+  - switch statement، switch expression و pattern matching
+  - if / else if / else
+• عملگرها (operators)
+  - حسابی، مقایسه‌ای، منطقی
+  - عملگرهای سه‌گانه (?:)، ?? و ??=
+• ارزیابی عبارات (evaluate expressions)
+  - تقدم عملگرها، کوتاه‌سازی (short-circuit)، تبدیل ضمنی در عبارات
+فصل‌های متناظر: 02, 12, 34
+
+### 2) پیاده‌سازی مدیریت استثنا (Implement Exception Handling)
+مدت: 120 دقیقه
+• مدیریت انواع استثنا
+  - SQL exceptions، Network exceptions، Communication exceptions،
+    Network timeout exceptions
+• گرفتن استثنای نوع‌دار در برابر استثنای پایه
+  (catch typed vs. base exceptions)
+• پیاده‌سازی بلوک‌های try-catch-finally
+• پرتاب استثنا (throw exceptions)
+• تشخیص زمان استفاده از rethrow در برابر throw
+  (throw; در برابر throw ex; — حفظ stack trace)
+• ساخت استثناهای سفارشی (custom exceptions)
+• بهترین شیوه‌ها: فیلتر when، InnerException، پرهیز از catch خالی
+فصل‌های متناظر: 38, 44
+
+### 3) ساخت انواع (Create Types)
+مدت: 4 ساعت
+• نوع‌های مقداری (value types): struct و enum
+• نوع‌های ارجاعی (reference types)
+• نوع‌های جنریک (generic types)
+• سازنده‌ها (constructors) و سازنده‌های استاتیک
+• متغیرهای استاتیک و متدهای استاتیک (static)
+• کلاس‌ها و کلاس‌های انتزاعی (abstract classes)
+• متدهای الحاقی (extension methods)
+• پارامترهای اختیاری (optional) و نام‌دار (named parameters)
+• پروپرتی‌های ایندکس‌دار (indexed properties / indexers)
+• متدهای سربارگذاری‌شده (overloaded) و بازنویسی‌شده (overridden)
+• نوع‌های رکورد و تاپل (Records / Tuples)، نوع‌های immutable
+فصل‌های متناظر: 12, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 35
+
+### 4) مصرف انواع (Consume Types)
+مدت: 120 دقیقه
+• Boxing و Unboxing برای تبدیل بین نوع‌های مقداری
+• Cast انواع (تبدیل صریح)
+  - explicit / implicit cast، as، is و pattern matching
+• Convert انواع (تبدیل)
+  - Convert.ToXxx، Parse، TryParse، IConvertible
+  - تبدیل بین string و نوع‌های عددی/تاریخ
+• تفاوت Value Type و Reference Type، اثر آن بر حافظه و مقایسه
+فصل‌های متناظر: 05, 32, 33, 42, 43
+
+### 5) اعمال کپسوله‌سازی (Enforce Encapsulation)
+مدت: 3 ساعت
+• کپسوله‌سازی با خواص (properties)
+  - property کامل، auto-property، expression-bodied، init-only
+• کپسوله‌سازی با accessor ها (جاگیرها)
+  - public، private، protected، internal، private protected، protected internal
+  - get/set با سطح دسترسی متفاوت
+• پیاده‌سازی صریح اینترفیس (explicit interface implementation)
+  - تفاوت با پیاده‌سازی ضمنی و کاربرد آن
+• اصول: پنهان‌سازی داده، جداسازی پیاده‌سازی و پیمان (interface)
+فصل‌های متناظر: 08, 09, 13, 14, 19
+
+### 6) ساخت و پیاده‌سازی سلسله‌مراتب کلاس
+       (Create and Implement a Class Hierarchy)
+مدت: 120 دقیقه
+• طراحی و پیاده‌سازی یک اینترفیس (interface)
+  - قرارداد و اعضای پیش‌فرض، اینترفیس‌های جنریک
+• ارث‌بری از یک کلاس پایه (base class)
+  - virtual / override / new، abstract، base، sealed
+  - پلی‌مورفیسم در عمل
+• رابطه‌های آبجکت: association، composition، aggregation
+فصل‌های متناظر: 06, 07, 10, 11, 13, 22, 35
+
+### 7) اشکال‌زدایی برنامه (Debug an Application)
+مدت: 60 دقیقه
+• ساخت و مدیریت دستورهای کامپایلر (compiler directives)
+  - #define، #if / #elif / #else / #endif، #region، #warning، #error
+• انتخاب نوع بیلد مناسب (Debug در برابر Release)
+  - Conditional compilation، [Conditional("DEBUG")]
+• مدیریت فایل‌های پایگاه داده برنامه و سمبل‌ها (symbols)
+  - فایل .pdb و Debug Symbols، Breakpoint شرطی، Watch، Call Stack
+  - Publish و مدیریت LocalDB / فایل دیتابیس در پروژه
+فصل‌های متناظر: 38, 44
+
+### 8) مدیریت چرخه عمر آبجکت (Manage the Object Life Cycle)
+مدت: 60 دقیقه
+• پیاده‌سازی IDisposable با در نظر گرفتن finalization
+  - الگوی کامل Dispose(bool disposing) و GCSuppressFinalize
+• مدیریت IDisposable توسط دستور using
+  - using statement، using declaration، using var
+• مدیریت Finalization و Garbage Collection
+  - نسل‌های GC (Gen 0/1/2)، Large Object Heap
+  - Finalizer / Destructor (~ClassName())
+فصل‌های متناظر: 41, 43
+
+### 9) کار با رشته‌ها (Manipulate Strings)
+مدت: 60 دقیقه
+• کار با رشته‌ها توسط StringBuilder، StringWriter و StringReader
+  - کارایی و تفاوت با الحاق ساده با +
+• جست‌وجو در رشته‌ها (search strings)
+  - IndexOf، LastIndexOf، Contains، StartsWith، EndsWith، Replace
+• پیمایش متدهای رشته (enumerate string methods)
+  - Split، Substring، Trim، ToUpper / ToLower، PadLeft / PadRight
+  - Join، Insert، Remove
+• قالب‌بندی رشته‌ها (format strings)
+  - string.Format، درون‌یابی $"{...}"، قالب‌های عددی و تاریخ
+  - Culture و بین‌المللی‌سازی
+فصل‌های متناظر: 25
+
+### 10) ذخیره و بازیابی داده در مجموعه‌ها
+        (Store Data in and Retrieve Data from Collections)
+مدت: 120 دقیقه
+• ذخیره و بازیابی با Dictionary، Array، List، Set و Queue
+  - Dictionary / HashSet، List<T>، T[]، Queue / Stack، LinkedList
+• انتخاب نوع مجموعه مناسب (choose a collection type)
+  - پیچیدگی زمانی، ترتیب، یکتایی، دسترسی با کلید
+• مقداردهی اولیه مجموعه (initialize a collection)
+  - collection initializer و collection expression []
+• افزودن و حذف آیتم‌ها (Add / Remove / Insert / Clear)
+• مجموعه‌های نوع‌دار در برابر بدون‌نوع (typed vs. non-typed)
+  - ArrayList و Hashtable در برابر List<T> و Dictionary<TKey,TValue>
+• پیاده‌سازی مجموعه سفارشی (custom collections)
+  - IEnumerable<T>، ICollection<T> و پیاده‌سازی GetEnumerator
+• مبانی LINQ روی مجموعه‌ها (Where / Select / OrderBy / GroupBy)
+فصل‌های متناظر: 25, 26, 27, 28, 29, 30
+
+### 11) انجام عملیات ورودی/خروجی (Perform I/O Operations)
+مدت: 120 دقیقه
+• خواندن و نوشتن فایل‌ها (read and write files)
+  - File.ReadAllText / WriteAllText، ReadAllLines، AppendAllText
+  - StreamReader و StreamWriter
+• کار با استریم‌ها (streams)
+  - FileStream، MemoryStream، BufferedStream
+  - استریم‌های شبکه (NetworkStream) و استریم‌های async
+• FileSystemWatcher، مسیرها (Path) و پوشه‌ها (Directory)
+• مدیریت منابع با using و try/catch روی I/O
+فصل‌های متناظر: 41
+
+### 12) برنامه‌نویسی بصری (Visual Programming)
+مدت: 7 ساعت
+• کار با Windows Forms و کنترل‌های نگه‌دارنده (Container Controls)
+  - GroupBox، Panel، TabControl
+• پیکربندی کنترل‌ها در فرم (Configuring Controls in Windows Form)
+  - Button، Label، TextBox، MaskedTextBox، DateTimePicker
+• کنترل‌های نمایش لیست و تخصصی
+  - ListBox، ComboBox، CheckedListBox، ListView، TreeView، DataGridView
+• کنترل‌های پیشرفته (Advanced Controls)
+  - Menu / MenuStrip، ToolStrip، StatusStrip
+• تمرین عملی: ساخت فرم ورود اطلاعات با کنترل‌های بالا (≈ 60 دقیقه)
+فصل‌های متناظر: 01 + تمرین عملی WinForms
+
+### 13) کار با پایگاه داده (Working With Database)
+مدت: 7 ساعت
+• معرفی فناوری‌های پایگاه داده
+  - ADO.NET، Entity Framework
+• مدل آبجکتی ADO.NET (Object Model)
+  - SqlConnection، SqlCommand، SqlDataReader
+  - SqlDataAdapter، DataSet، DataTable
+• اتصال به پایگاه داده (Connection to a Database)
+  - Connection String، Connected و Disconnected Data Access
+• خواندن و نوشتن داده (Reading & Writing Data)
+  - SELECT / INSERT / UPDATE / DELETE
+  - Command Parameters و جلوگیری از SQL Injection
+  - نگاشت کلاس به جدول (Mapping a Class to a Table)
+• تمرین عملی: CRUD کامل روی یک جدول (≈ 60 دقیقه)
+فصل‌های متناظر: Ado.net (01..11) + Entity Framework
+
+### 14) اعتبارسنجی ورودی کاربر (Validating User Inputs)
+مدت: 120 دقیقه
+• تعریف راهبردهای اعتبارسنجی (Validation Strategies)
+  - اعتبارسنجی در لایه رابط کاربری، لایه منطق و پایگاه داده
+  - اعتبارسنجی سمت کلاینت در برابر سمت سرور
+• پیاده‌سازی اعتبارسنجی در سطح فیلد (field level validation)
+  - رویدادهای Validating و Validated
+  - ErrorProvider، MaskedTextBox، CharacterCasing
+  - DateTimePicker و محدوده‌های مجاز
+• پیاده‌سازی اعتبارسنجی در سطح فرم (form level validation)
+  - بررسی قبل از Submit و تجمیع خطاها
+  - نمایش خلاصه خطاها و جلوگیری از ذخیره داده نامعتبر
+فصل‌های متناظر: 01 + تمرین عملی WinForms
+
+### 15) ساخت و پیاده‌سازی رویدادها و Callback ها
+        (Create and Implement Events and Callbacks)
+مدت: 7 ساعت
+• ساخت Event Handler ها (create event handlers)
+  - الگوی EventHandler و EventHandler<TEventArgs>
+• اشتراک و لغو اشتراک در رویدادها (subscribe / unsubscribe)
+  - عملگرهای += و -= و مدیریت نشتی حافظه
+• استفاده از انواع delegate داخلی برای ساخت رویداد
+  - EventHandler، Action، Func، Predicate
+• ساخت delegate سفارشی (create delegates)
+• عبارات لامبدا (lambda expressions)
+  - expression lambda و statement lambda
+• متدهای ناشناس (anonymous methods)
+  - delegate { ... }
+• تمرین عملی: ساخت یک کامپوننت رویدادمحور (≈ 60 دقیقه)
+فصل‌های متناظر: 37, 40
+
+
+--------------------------------------------------------------------------------
+بخش چهارم: جمع‌بندی مدت و ترتیب پیشنهادی تدریس
+--------------------------------------------------------------------------------
+
+ترتیب پیشنهادی تدریس (از ساده به پیچیده):
+   1.  Program Flow                 ( 60 دقیقه)
+   2.  Consume Types                (120 دقیقه)  ← همراه نوع‌های مقداری/ارجاعی
+   3.  Debug an Application         ( 60 دقیقه)
+   4.  Exception Handling           (120 دقیقه)
+   5.  Create Types                 (240 دقیقه)
+   6.  Enforce Encapsulation        (180 دقیقه)
+   7.  Class Hierarchy & Interfaces  (120 دقیقه)
+   8.  Manage Object Life Cycle      ( 60 دقیقه)
+   9.  Manipulate Strings            ( 60 دقیقه)
+  10.  Collections                  (120 دقیقه)
+  11.  I/O Operations               (120 دقیقه)
+  12.  Events & Callbacks           (420 دقیقه)
+  13.  Validating User Inputs       (120 دقیقه)
+  14.  Visual Programming           (420 دقیقه)
+  15.  Working With Database        (420 دقیقه)
+  +    مرور، پرسش‌های مصاحبه و پروژه پایانی (120 دقیقه)
+
+جمع زمان‌بندی: 2,300 دقیقه ≈ 38 ساعت
+(با احتساب تمرین عملی داخل کلاس)
+
+
+--------------------------------------------------------------------------------
+بخش پنجم: پروژه پایانی (Final Project)
+--------------------------------------------------------------------------------
+
+یک اپلیکیشن دسکتاپ کامل با Windows Forms و پایگاه داده SQL Server بسازید
+(مثال: «سیستم مدیریت فروشگاه» یا «دفترچه تلفن / انبار»):
+
+  • طراحی فرم‌ها با کنترل‌های گروه‌بندی، لیست و پیشرفته
+  • مدل‌سازی کلاس‌ها با OOP، اینترفیس و سلسله‌مراتب کلاس
+  • اعتبارسنجی کامل ورودی‌ها (field + form level)
+  • CRUD کامل با ADO.NET و پارامترهای ایمن (بدون SQL Injection)
+  • مدیریت خطا با try/catch و استثناهای سفارشی
+  • کار با فایل (Import/Export) با استریم‌ها
+  • استفاده از رویدادها و Delegate ها برای جداسازی لایه‌ها
+  • مدیریت صحیح منابع (using / IDisposable)
+
+معیار ارزیابی: صحت عملکرد (40٪) · کیفیت کد و OOP (25٪) ·
+اعتبارسنجی و امنیت (15٪) · رابط کاربری (10٪) · مستندسازی (10٪)
+
+
+--------------------------------------------------------------------------------
+بخش ششم: نگاشت سرفصل‌ها به جزوه (فولدر CSharp)
+--------------------------------------------------------------------------------
+
+01 Windows Applications -> جلسه 1، 12، 14
+02 Programming Paradigms -> جلسه 1 (Program Flow / پارادایم‌ها)
+03 Software Design Principles -> مرور (SOLID، KISS، DRY)
+04 How to Develop OOP Applications -> جلسه 4
+05 Class and Object -> جلسه 4، موضوع 4 (Consume Types)
+06 Object Relationships -> جلسه 4، موضوع 6
+07 OOP Four Pillars -> جلسه 4
+08 Abstraction -> جلسه 4، 5
+09 Encapsulation -> جلسه 5 (Enforce Encapsulation)
+10 Composition and Aggregation -> جلسه 4، موضوع 6
+11 Inheritance and Polymorphism -> جلسه 5، موضوع 6
+12 Class Members and Properties -> جلسه 2، 3، 5
+13 Interfaces and Required Members -> جلسه 5، موضوع 6
+14 Access Modifiers -> جلسه 5 (Enforce Encapsulation)
+15 Method Overloading -> جلسه 2، موضوع 3
+16 Static -> موضوع 3
+17 Constructors -> جلسه 4، موضوع 3
+18 Static Constructors -> جلسه 4، موضوع 3
+19 Properties, Indexers and Accessors -> جلسه 5، موضوع 3
+20 Expression-Bodied Members and const -> موضوع 3
+21 The this Keyword and JSON -> موضوع 3
+22 Classes and Abstract Classes -> موضوع 3، 6
+23 Partial, Sealed and Static Classes -> موضوع 3، 6
+24 Extension Methods -> موضوع 3
+25 Collections Overview -> جلسه 6، موضوع 9، 10
+26 Generics and Array Collections -> جلسه 6، موضوع 10
+27 Linked, Queue, Stack and Set Collections -> جلسه 6، موضوع 10
+28 LINQ -> موضوع 10
+29 LINQ API Enumerable and Queryable -> موضوع 10
+30 Query Syntax and Method Syntax -> موضوع 10
+31 async await and foreach Internals -> جلسه 6، موضوع 11
+32 Tuples and Records -> موضوع 3، 4
+33 Immutable Types -> موضوع 3، 4
+34 Parameter Passing -> جلسه 2، موضوع 1، 3
+35 Packages, virtual and override -> موضوع 3، 6
+36 Types of Testing -> اختیاری / پیشرفته
+37 Delegates, Func and Action -> جلسه 6، موضوع 15
+38 Runtime vs Compile Time -> جلسه 3، موضوع 1، 7
+39 SOLID Principles -> مرور نهایی
+40 Lock, Covariance and Contravariance -> موضوع 15
+41 Disposable, Volatile and Async Streams -> موضوع 8، 11
+42 params, in and Copy Semantics -> جلسه 2، موضوع 4
+43 Garbage Collector and Performance -> موضوع 4، 8
+44 Interview Questions -> جلسه 8 / مرور
+45 Static in Memory -> موضوع 3، 15
+46 Style Snippet -> پیوست (استایل جزوه)
+
+Ado.net (01..11) -> جلسه 8، موضوع 13
+Entity Framework -> جلسه 8، موضوع 13
+
+
+================================================================================
+پایان فایل — موفق باشید!
+================================================================================
+

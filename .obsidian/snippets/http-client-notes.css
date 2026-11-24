@@ -1,0 +1,155 @@
+/* ─────────────────────────────────────────────────────────────
+   HTTP Client & Resiliency — note styling
+   Scoped to the "Http Client" folder only.
+   Optional. Safe to delete; the notes render fine without it.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Brand colours (headings, spines, tables, callouts) ───── */
+:root {
+  --hc-blue: #2f6feb;            /* HttpClient / foundations       */
+  --hc-blue-soft: rgba(47, 111, 235, 0.12);
+  --hc-teal: #0f8b8d;            /* factory / registration         */
+  --hc-green: #2d9d78;           /* pooling / good practice        */
+  --hc-purple: #7c5cbf;          /* correlation                    */
+  --hc-amber: #d29922;           /* retry / rules                  */
+  --hc-orange: #d97706;          /* circuit breaker / resilience   */
+  --hc-rose: #c0392b;            /* danger / socket exhaustion     */
+  --hc-slate: #5c6b7a;           /* appendix / meta                */
+}
+
+/* ── Scope: only notes inside the "Http Client" folder ────── */
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered {
+  --hc-radius: 8px;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered h1 {
+  border-bottom: 2px solid var(--hc-blue);
+  padding-bottom: 0.25em;
+  letter-spacing: -0.01em;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered h2 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--hc-teal);
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered h3 {
+  padding-left: 0.5em;
+  border-left: 3px solid var(--hc-purple);
+  opacity: 0.95;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered h4 {
+  padding-left: 0.45em;
+  border-left: 3px solid var(--hc-green);
+  color: var(--text-accent);
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered thead th {
+  background: var(--background-secondary);
+  border-bottom: 2px solid var(--hc-blue);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered tbody tr:nth-child(even) {
+  background: var(--background-primary-alt);
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ── Inline code & code blocks ────────────────────────────── */
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered code:not(pre code) {
+  background: var(--hc-blue-soft);
+  color: var(--text-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered pre {
+  border-left: 3px solid var(--hc-teal);
+  border-radius: 6px;
+  padding: 0.85em 1em;
+}
+
+/* C# · HTTP · JSON · text diagrams — green spine */
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered pre[class*="language-csharp"],
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered pre[class*="language-http"],
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered pre[class*="language-json"],
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered pre[class*="language-text"] {
+  border-left-color: var(--hc-green);
+  background: var(--background-secondary-alt);
+}
+
+/* ── Callouts: colour-coding by type ──────────────────────── */
+.workspace-leaf-content[data-path^="Http Client"] .callout {
+  border-radius: var(--hc-radius);
+  margin-block: 1em;
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="abstract"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="summary"] {
+  --callout-color: 47, 111, 235;       /* blue   */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="info"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="note"] {
+  --callout-color: 15, 139, 141;       /* teal   */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="example"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="success"] {
+  --callout-color: 45, 157, 120;       /* green  */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="tip"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="question"] {
+  --callout-color: 124, 92, 191;       /* purple */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="warning"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="important"] {
+  --callout-color: 210, 153, 34;       /* amber  */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="danger"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="bug"] {
+  --callout-color: 192, 57, 43;        /* rose   */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="quote"],
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="cite"] {
+  --callout-color: 92, 107, 122;       /* slate  */
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .callout[data-callout="todo"] {
+  --callout-color: 217, 119, 6;        /* orange */
+}
+
+/* ── Tag pills & the Prev / Index / Next line ─────────────── */
+.workspace-leaf-content[data-path^="Http Client"] a.tag {
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  background: var(--background-modifier-hover);
+}
+
+.workspace-leaf-content[data-path^="Http Client"] .markdown-rendered p:last-of-type a.internal-link {
+  font-weight: 600;
+}
+
+/* ── Print / export friendliness ──────────────────────────── */
+@media print {
+  .workspace-leaf-content[data-path^="Http Client"] .markdown-rendered pre,
+  .workspace-leaf-content[data-path^="Http Client"] .markdown-rendered table {
+    page-break-inside: avoid;
+  }
+}

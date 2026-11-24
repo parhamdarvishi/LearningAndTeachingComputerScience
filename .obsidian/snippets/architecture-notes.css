@@ -1,0 +1,138 @@
+/* ─────────────────────────────────────────────────────────────
+   Software Architecture — note styling
+   Scoped to the "Architecture" folder only.
+   Optional. Safe to delete; notes render fine without it.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Brand colours: one per part of the material ────────────── */
+:root {
+  --arc-violet: #6d4aff;          /* foundations / architecture thinking */
+  --arc-violet-soft: rgba(109, 74, 255, 0.12);
+  --arc-indigo: #3b5bdb;          /* modularity / characteristics        */
+  --arc-teal: #0f8b8d;            /* styles / code & diagrams            */
+  --arc-amber: #d29922;           /* decisions / rules / pitfalls        */
+  --arc-orange: #d97706;          /* history / evolution                 */
+  --arc-rose: #c2416b;            /* distributed pitfalls / anti-patterns*/
+  --arc-slate: #5c6b7a;           /* laws / appendix                     */
+}
+
+/* ── Scope: only notes inside the Architecture folder ───────── */
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered h1 {
+  border-bottom: 2px solid var(--arc-violet);
+  padding-bottom: 0.25em;
+  letter-spacing: -0.01em;
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered h2 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--arc-teal);
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered h3 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--arc-indigo);
+  opacity: 0.95;
+}
+
+/* ── Tables: architecture decision-table look ───────────────── */
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered thead th {
+  background: var(--background-secondary);
+  border-bottom: 2px solid var(--arc-violet);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered tbody tr:nth-child(even) {
+  background: var(--background-primary-alt);
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ── Inline code & code blocks ──────────────────────────────── */
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered code:not(pre code) {
+  background: var(--arc-violet-soft);
+  color: var(--text-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered pre {
+  border-left: 3px solid var(--arc-indigo);
+  border-radius: 6px;
+  padding: 0.85em 1em;
+}
+
+/* text, ASCII diagrams, yaml and css get a teal bar */
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered pre[class*="language-text"],
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered pre[class*="language-css"],
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered pre[class*="language-yaml"] {
+  border-left-color: var(--arc-teal);
+  background: var(--background-secondary-alt);
+}
+
+/* ── Callouts: colour-coded by intent ───────────────────────── */
+.workspace-leaf-content[data-path^="Architecture"] .callout {
+  border-radius: 8px;
+  margin-block: 1em;
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="abstract"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="info"] {
+  --callout-color: 109, 74, 255;      /* violet */
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="important"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="question"] {
+  --callout-color: 59, 91, 219;       /* indigo */
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="success"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="tip"] {
+  --callout-color: 15, 139, 141;      /* teal   */
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="example"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="todo"] {
+  --callout-color: 217, 119, 6;       /* orange */
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="warning"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="caution"] {
+  --callout-color: 210, 153, 34;      /* amber  */
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="danger"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="bug"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="failure"] {
+  --callout-color: 194, 65, 107;      /* rose   */
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="quote"],
+.workspace-leaf-content[data-path^="Architecture"] .callout[data-callout="cite"] {
+  --callout-color: 92, 107, 122;      /* slate  */
+}
+
+/* ── Tag pills & navigation line ────────────────────────────── */
+.workspace-leaf-content[data-path^="Architecture"] a.tag {
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  background: var(--background-modifier-hover);
+}
+
+.workspace-leaf-content[data-path^="Architecture"] .markdown-rendered p:last-of-type a.internal-link {
+  font-weight: 600;
+}
+
+/* ── Print / export friendliness ────────────────────────────── */
+@media print {
+  .workspace-leaf-content[data-path^="Architecture"] .markdown-rendered pre,
+  .workspace-leaf-content[data-path^="Architecture"] .markdown-rendered table { page-break-inside: avoid; }
+}

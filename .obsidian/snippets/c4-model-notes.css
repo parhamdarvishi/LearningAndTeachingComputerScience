@@ -1,0 +1,149 @@
+/* ─────────────────────────────────────────────────────────────
+   C4 Model — note styling
+   Scoped to the "C4 model" folder only.
+   Optional. Safe to delete; notes render fine without it.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Brand colours: one per level of the C4 zoom ────────────── */
+:root {
+  --c4-violet: #6d4aff;           /* foundations / level 1 context     */
+  --c4-violet-soft: rgba(109, 74, 255, 0.12);
+  --c4-indigo: #3b5bdb;           /* containers / level 2              */
+  --c4-indigo-soft: rgba(59, 91, 219, 0.12);
+  --c4-teal: #0f8b8d;             /* components / level 3              */
+  --c4-teal-soft: rgba(15, 139, 141, 0.12);
+  --c4-amber: #d29922;            /* code / level 4 + pitfalls         */
+  --c4-orange: #d97706;           /* diagrams / examples               */
+  --c4-rose: #c2416b;             /* warnings: not deployable / danger */
+  --c4-slate: #5c6b7a;            /* appendix / meta                   */
+}
+
+/* ── Scope: only notes inside the C4 model folder ───────────── */
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered h1 {
+  border-bottom: 2px solid var(--c4-violet);
+  padding-bottom: 0.25em;
+  letter-spacing: -0.01em;
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered h2 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--c4-teal);
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered h3 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--c4-indigo);
+  opacity: 0.95;
+}
+
+/* ── Tables: level-table look ───────────────────────────────── */
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered thead th {
+  background: var(--background-secondary);
+  border-bottom: 2px solid var(--c4-violet);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered tbody tr:nth-child(even) {
+  background: var(--background-primary-alt);
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ── Inline code & code blocks ──────────────────────────────── */
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered code:not(pre code) {
+  background: var(--c4-violet-soft);
+  color: var(--text-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre {
+  border-left: 3px solid var(--c4-indigo);
+  border-radius: 6px;
+  padding: 0.85em 1em;
+}
+
+/* ASCII diagrams / text blocks get a teal bar, yaml & css too */
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre[class*="language-text"],
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre[class*="language-css"],
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre[class*="language-yaml"] {
+  border-left-color: var(--c4-teal);
+  background: var(--background-secondary-alt);
+}
+
+/* C# / java / js samples lean amber */
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre[class*="language-csharp"],
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre[class*="language-java"],
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre[class*="language-javascript"] {
+  border-left-color: var(--c4-amber);
+}
+
+
+/* ── Callouts: colour-coded by diagram level / intent ───────── */
+.workspace-leaf-content[data-path^="C4 model"] .callout {
+  border-radius: 8px;
+  margin-block: 1em;
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="abstract"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="info"] {
+  --callout-color: 109, 74, 255;      /* violet — level 1 / definition */
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="important"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="question"] {
+  --callout-color: 59, 91, 219;       /* indigo — level 2 / rules      */
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="success"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="tip"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="check"] {
+  --callout-color: 15, 139, 141;      /* teal — level 3 / advice       */
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="example"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="todo"] {
+  --callout-color: 217, 119, 6;       /* orange — examples / diagrams  */
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="warning"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="caution"] {
+  --callout-color: 210, 153, 34;      /* amber — level 4 / pitfalls    */
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="danger"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="bug"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="failure"] {
+  --callout-color: 194, 65, 107;      /* rose — "not a Docker container" */
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="quote"],
+.workspace-leaf-content[data-path^="C4 model"] .callout[data-callout="cite"] {
+  --callout-color: 92, 107, 122;      /* slate — verbatim quotes       */
+}
+
+/* ── Tag pills & navigation line ────────────────────────────── */
+.workspace-leaf-content[data-path^="C4 model"] a.tag {
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  background: var(--background-modifier-hover);
+}
+
+.workspace-leaf-content[data-path^="C4 model"] .markdown-rendered p:last-of-type a.internal-link {
+  font-weight: 600;
+}
+
+/* ── Print / export friendliness ────────────────────────────── */
+@media print {
+  .workspace-leaf-content[data-path^="C4 model"] .markdown-rendered pre,
+  .workspace-leaf-content[data-path^="C4 model"] .markdown-rendered table { page-break-inside: avoid; }
+}

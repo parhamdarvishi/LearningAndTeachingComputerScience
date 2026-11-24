@@ -1,0 +1,8 @@
+{
+  "newLinkFormat": "relative",
+  "newFileLocation": "folder",
+  "attachmentFolderPath": "Attachments",
+  "livePreview": true,
+  "showLineNumber": true,
+  "alwaysUpdateLinks": true
+}

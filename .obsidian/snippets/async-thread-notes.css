@@ -1,0 +1,160 @@
+/* ─────────────────────────────────────────────────────────────
+   Async / Thread / Parallel / MultiTasking — note styling
+   Scoped to the "Async-Thread-Parallel-MultiTasking" folder only.
+   Optional. Safe to delete; notes render fine without it.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Brand colours (headings, spines, tables) ─────────────── */
+:root {
+  --atp-purple: #68217a;         /* .NET purple — concurrency foundations */
+  --atp-purple-soft: rgba(104, 33, 122, 0.12);
+  --atp-blue: #1f6feb;           /* OS / processes & threads            */
+  --atp-cyan: #00add8;           /* scheduling                          */
+  --atp-green: #2d9d78;          /* threads, pools & safety             */
+  --atp-teal: #0f8b8d;           /* async / await & task types          */
+  --atp-orange: #d97706;         /* source quotes / reference           */
+  --atp-amber: #d29922;          /* warnings & gotchas                  */
+  --atp-amber-soft: rgba(210, 153, 34, 0.22);
+  --atp-red: #c0392b;            /* deadlock / danger                   */
+}
+
+/* ── Scope: only notes inside this folder ─────────────────── */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered h1 {
+  border-bottom: 2px solid var(--atp-purple);
+  padding-bottom: 0.25em;
+  letter-spacing: -0.01em;
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered h2 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--atp-blue);
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered h3 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--atp-teal);
+  opacity: 0.95;
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered h4 {
+  padding-left: 0.5em;
+  border-left: 3px solid var(--atp-green);
+  opacity: 0.92;
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered thead th {
+  background: var(--background-secondary);
+  border-bottom: 2px solid var(--atp-purple);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered tbody tr:nth-child(even) {
+  background: var(--background-primary-alt);
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ── Highlights (<mark>) — used for the key sentences ─────── */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered mark {
+  background: var(--atp-amber-soft);
+  color: var(--text-normal);
+  padding: 0.05em 0.2em;
+  border-radius: 3px;
+}
+
+/* ── Inline code & code blocks ────────────────────────────── */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered code:not(pre code) {
+  background: var(--atp-purple-soft);
+  color: var(--text-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre {
+  border-left: 3px solid var(--atp-purple);
+  border-radius: 6px;
+  padding: 0.85em 1em;
+}
+
+/* C#, text/diagram, console and JSON blocks — teal bar */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre[class*="language-csharp"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre[class*="language-cs"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre[class*="language-text"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre[class*="language-console"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre[class*="language-json"] {
+  border-left-color: var(--atp-teal);
+  background: var(--background-secondary-alt);
+}
+
+/* ── Callouts: colour-coding by type ──────────────────────── */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout {
+  border-radius: 8px;
+  margin-block: 1em;
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="abstract"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="summary"] {
+  --callout-color: 104, 33, 122;        /* purple */
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="info"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="note"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="question"] {
+  --callout-color: 31, 111, 235;        /* blue   */
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="example"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="success"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="check"] {
+  --callout-color: 45, 157, 120;        /* green  */
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="tip"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="todo"] {
+  --callout-color: 15, 139, 141;        /* teal   */
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="warning"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="attention"] {
+  --callout-color: 210, 153, 34;        /* amber  */
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="danger"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="bug"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="failure"] {
+  --callout-color: 192, 57, 43;         /* red    */
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="quote"],
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .callout[data-callout="cite"] {
+  --callout-color: 217, 119, 6;         /* orange */
+}
+
+/* ── Tag pills & the Prev / Index / Next line ─────────────── */
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] a.tag {
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  background: var(--background-modifier-hover);
+}
+
+.workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered p:last-of-type a.internal-link {
+  font-weight: 600;
+}
+
+/* ── Print / export friendliness ──────────────────────────── */
+@media print {
+  .workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered pre,
+  .workspace-leaf-content[data-path^="Async-Thread-Parallel-MultiTasking"] .markdown-rendered table {
+    page-break-inside: avoid;
+  }
+}

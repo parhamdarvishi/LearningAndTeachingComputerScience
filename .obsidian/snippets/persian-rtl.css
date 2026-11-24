@@ -1,0 +1,6 @@
+.markdown-preview-view,
+.markdown-source-view {
+  direction: rtl;
+  text-align: right;
+  line-height: 2;
+}

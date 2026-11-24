@@ -1,0 +1,159 @@
+/* =============================================================
+   .NET Aspire - note styling  (source copy)
+   Scoped to the "DotnetNet Aspire" folder only.
+   Also registered as .obsidian/snippets/aspire-notes.css
+   ============================================================= */
+
+/* -- Brand colours (headings, spines, tables) ---------------- */
+:root {
+  --aspire-purple: #512bd4;          /* .NET purple - titles & index */
+  --aspire-purple-soft: rgba(81, 43, 212, 0.12);
+  --aspire-violet: #7c5cbf;          /* platform & overview          */
+  --aspire-teal: #0e8a8a;            /* getting started / CLI        */
+  --aspire-green: #2d9d78;           /* code & scripts               */
+  --aspire-blue: #1f6feb;            /* smart defaults               */
+  --aspire-indigo: #4c6ef5;          /* dashboard & tooling          */
+  --aspire-orange: #d97706;          /* integrations                 */
+  --aspire-amber: #d29922;           /* warnings / Q&A               */
+  --aspire-red: #d6336c;             /* demo slides                  */
+  --aspire-slate: #4c566a;           /* appendix / meta              */
+}
+
+/* -- Scope: only notes inside the .NET Aspire folder --------- */
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered h1 {
+  border-bottom: 2px solid var(--aspire-purple);
+  padding-bottom: 0.25em;
+  letter-spacing: -0.01em;
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered h2 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--aspire-violet);
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered h3 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--aspire-teal);
+  opacity: 0.95;
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered h4 {
+  padding-left: 0.5em;
+  border-left: 3px solid var(--aspire-orange);
+  opacity: 0.92;
+}
+
+/* -- Tables -------------------------------------------------- */
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered thead th {
+  background: var(--background-secondary);
+  border-bottom: 2px solid var(--aspire-purple);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered tbody tr:nth-child(even) {
+  background: var(--background-primary-alt);
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* -- Inline code & code blocks ------------------------------- */
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered code:not(pre code) {
+  background: var(--aspire-purple-soft);
+  color: var(--text-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre {
+  border-left: 3px solid var(--aspire-purple);
+  border-radius: 6px;
+  padding: 0.85em 1em;
+}
+
+/* C#, JSON, YAML, shell and ASCII-diagram blocks - green bar - */
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-csharp"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-cs"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-json"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-yaml"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-bash"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-shell"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre[class*="language-text"] {
+  border-left-color: var(--aspire-green);
+  background: var(--background-secondary-alt);
+}
+
+/* -- Callouts: colour-coding by type ------------------------- */
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout {
+  border-radius: 8px;
+  margin-block: 1em;
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="abstract"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="summary"] {
+  --callout-color: 81, 43, 212;         /* .NET purple */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="info"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="note"] {
+  --callout-color: 31, 111, 235;        /* blue        */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="example"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="success"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="check"] {
+  --callout-color: 45, 157, 120;        /* green       */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="tip"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="todo"] {
+  --callout-color: 14, 138, 138;        /* teal        */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="warning"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="question"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="attention"] {
+  --callout-color: 210, 153, 34;        /* amber       */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="danger"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="bug"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="failure"] {
+  --callout-color: 214, 51, 108;        /* red         */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="quote"],
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="cite"] {
+  --callout-color: 124, 92, 191;        /* violet      */
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .callout[data-callout="example"] table {
+  margin-block: 0.25em;
+}
+
+/* -- Tag pills & the Prev / Index / Next line ---------------- */
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] a.tag {
+  border-radius: 999px;
+  padding: 0.1em 0.6em;
+  background: var(--background-modifier-hover);
+}
+
+.workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered p:last-of-type a.internal-link {
+  font-weight: 600;
+}
+
+/* -- Print / export friendliness ----------------------------- */
+@media print {
+  .workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered pre,
+  .workspace-leaf-content[data-path^="DotnetNet Aspire"] .markdown-rendered table {
+    page-break-inside: avoid;
+  }
+}

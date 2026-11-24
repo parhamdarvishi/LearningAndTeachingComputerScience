@@ -1,0 +1,21 @@
+{
+  "showRibbon": false,
+  "cssTheme": "AnuPpuccin",
+  "enabledCssSnippets": [
+    "entity-framework-notes",
+    "database-notes",
+    "clean-architecture-notes",
+    "grpc-notes",
+    "architecture-notes",
+    "golang-notes",
+    "graphql-notes",
+    "async-thread-notes",
+    "http-client-notes",
+    "redis-notes",
+    "aspire-notes",
+    "docker-notes",
+    "system-design-notes",
+    "c4-model-notes",
+    "rabbitmq-notes"
+  ]
+}
