@@ -1,0 +1,703 @@
+================================================================================
+ FULLSTACK WEB DEVELOPMENT WITH .NET 10 AND NEXT.JS
+ COURSE SYLLABUS / TABLE OF CONTENTS
+ Instructor: Parham Darvishi
+================================================================================
+
+This file contains:
+  PART A - The recommended TEACHING ORDER (with reasoning)
+  PART B - The full syllabus, session by session
+  PART C - Dependency map  (what must be taught before what)
+  PART D - Mapping to the vault notes (Delivery checklist)
+  PART E - Interview / assessment questions per module
+  PART F - Open questions & topics to confirm
+
+-------------------------------------------------------------------------------
+ HOW THIS ORDER WAS CHOSEN (the 5 rules behind it)
+-------------------------------------------------------------------------------
+ R1. Runnable project first.
+     Students must have a working API they can `dotnet run` within the
+     first two sessions. Everything else is then demonstrated *on that code*.
+
+ R2. Tool before technique.
+     DI -> EF Core -> HttpClient.  EF Core and HttpClient are both
+     *consumers* of the DI container (AddDbContext, AddHttpClient).
+     Teaching them before DI creates a "magic configuration" feeling.
+
+ R3. Concrete before abstract.
+     Architecture / C4 / Clean Architecture / DDD are *abstractions over
+     code the class has already written*. Teaching them in session 1 turns
+     the course into a slide show. Teaching them at week 6 lets every
+     concept be tied back to "remember our OrdersController?"
+
+ R4. No forward references.
+     Nothing in a session may use a concept from a later session.
+
+ R5. Each module ends with something the student can SHOW.
+     (a running API, a running container, a diagram, a refactored
+     solution, a domain model). Motivation, not theory.
+
+
+================================================================================
+ PART A - RECOMMENDED TEACHING ORDER
+================================================================================
+
+ ORDER   MODULE                          WHY IT SITS HERE
+ -----   ------------------------------  ---------------------------------------
+   1     REST API with ASP.NET Core      The vehicle. Without a running API
+         (HTTP + Web API basics)         nothing else in the course has a
+         [Sessions 1-5]                  subject. (R1)
+
+   2     Dependency Injection            Controls the whole application's
+         [Sessions 6-7]                  object graph. Prerequisite for EF
+                                         Core, HttpClient, Clean Architecture
+                                         and the composition root. (R2)
+
+   3     Entity Framework Core           The API becomes a real application
+         [Sessions 8-10]                 (persistence). Uses DI from Module 2.
+                                         Introduces persistence ignorance.
+
+   4     HTTP Client                     The first "distributed" step: our API
+         [Sessions 11-12]                talks to other APIs. Uses DI
+                                         (AddHttpClient) from Module 2.
+
+   5     Docker                          Now we have something worth shipping.
+         [Sessions 13-14]                Dockerizing an empty project teaches
+                                         nothing; Dockerizing the API +
+                                         database from Modules 1-4 is a real
+                                         "build once, run anywhere" demo.
+
+   6     +     Software Architecture     Zoom OUT. After five modules of code,
+         |     [Sessions 15-17]          the class is ready to ask "why is it
+         |                                 structured like that?". Layered,
+         |                                 pipeline, microkernel, service-based,
+         |                                 event-driven styles; the -ilities.
+         |
+   7     |     C4 Model                  The NOTATION for talking about the
+         |     [Sessions 18-19]          architectures from Module 6.
+         |                                 "Draw the system context of the API
+         |                                 you built in week 7."
+         |
+   8     |     Clean Architecture        The CONCRETE internal structure of one
+         |     [Sessions 20-23]          container. Directly refactors the API
+         |                                 from Module 1-4 into 4 projects, with
+         |                                 DI as the composition root (Module 2)
+         |                                 and EF Core behind an abstraction
+         |                                 (Module 3).
+         |
+   9     +     Domain-Driven Design      The deepest layer. Its tactical
+               [Sessions 24-28]          patterns (Entity, Value Object,
+                                         Aggregate, Domain Event) are the
+                                         *content* of the Clean Architecture
+                                         Domain layer. Teaching DDD BEFORE
+                                         Clean Architecture means teaching
+                                         patterns with no home; teaching it
+                                         AFTER lets Session 27 be "fill in
+                                         the Domain project correctly".
+
+ RATIONALE IN ONE LINE:
+     BUILD IT  ->  CONTROL IT  ->  PERSIST IT  ->  DISTRIBUTE IT  ->  SHIP IT
+              ->  THEORIZE IT  ->  DRAW IT  ->  STRUCTURE IT  ->  MODEL IT
+
+ WHY NOT THE ALPHABETICAL / "AS-WRITTEN" ORDER?
+     Architecture (theory)
+       -> C4 (diagram notation for theory not yet practiced)
+       -> Clean Architecture (structure for code not yet written)
+       -> DI (now the code has a container we never explained)
+       -> Docker (containerize a project we cannot run properly)
+       -> DDD (aggregates with no EF Core / no Domain layer)
+       -> EF Core (persistence last, after the patterns that need it)
+       -> HttpClient
+       -> REST API (the actual subject, last!)
+   Every module forward-references a later one. R4 is broken in 8 of 9 places.
+
+ WHY DDD LAST AND NOT WITH CLEAN ARCHITECTURE?
+     DDD has two halves:
+       Strategic (subdomains, bounded context, ubiquitous language, context
+         mapping)  ->  could be taught earlier (week 6, next to Architecture).
+         Many courses do this. Recommended if you want a "design week".
+       Tactical (entity, value object, aggregate, domain event,
+         domain service)  ->  MUST come after Clean Architecture + EF Core,
+         because you need a Domain project to put them in and an ORM
+         (owned types, value converters, aggregate = aggregate root mapped
+         as one aggregate) to persist them.
+     This syllabus keeps both halves at the end for coherence. If you split
+     them, do: Session 6.5 = Strategic DDD, Session 27 = Tactical DDD.
+
+
+================================================================================
+ PART B - FULL SYLLABUS
+================================================================================
+
+ MODULE 1 - REST API WITH ASP.NET CORE                            [Sessions 1-5]
+ ZOOM LEVEL: code.  OUTPUT: a running, documented, secured API.
+
+  Session 1 - APIs and HTTP foundations
+   1.1  What is an API? Why do we build APIs instead of libraries?
+   1.2  API protocols and styles (REST, gRPC, GraphQL, SOAP, WebSocket)
+   1.3  API use cases (internal, partner, public)
+   1.4  What is REST, and what makes an API "RESTful" (constraints)
+   1.5  HTTP basics: request/response, methods, idempotency, safe methods
+   1.6  Status code classes (1xx-5xx) and when to return which
+   1.7  Request + response headers (Content-Type, Accept, Authorization,
+        Cache-Control, Location, ETag)
+   1.8  URI vs URL; resource naming conventions
+   1.9  HTTP transport: TCP and TLS in one slide
+   >>> LAB: call a public API with curl / Postman / .http file and
+             classify every status code you get back.
+
+  Session 2 - ASP.NET Core platform and hosting
+   2.1  ASP.NET Core overview: the generic Host, Kestrel, middleware
+   2.2  What is in a Web API project (folders, csproj, launchSettings)
+   2.3  Program.cs end to end: builder, services, app pipeline
+   2.4  Configuration: appsettings.json, environments, Options pattern
+   2.5  Environments (Development / Staging / Production), secrets
+   2.6  Logging basics and structured logging with Serilog
+   >>> LAB: scaffold the course project (see PROJECT SPEC at the end) and
+             read its Program.cs line by line.
+
+  Session 3 - Controllers, routing and action results
+   3.1  Turning a class into a controller; ControllerBase and what it gives
+   3.2  Types of Web API action results (IActionResult vs ActionResult<T>)
+   3.3  Attribute routing and route constraints
+   3.4  [ApiController] and the conventions it turns on (auto 400, binding)
+   3.5  Model binding; validation attributes; FluentValidation;
+        IValidatableObject
+   3.6  DTOs vs entities; mapping with AutoMapper (and when NOT to map)
+   3.7  OpenAPI / Swagger setup
+   >>> LAB: implement full CRUD for "Orders" with DTOs and validation,
+             verified in Swagger UI.
+
+  Session 4 - Filters, middleware and error handling
+   4.1  Attributes vs filters vs middleware: what runs when
+   4.2  Filter pipeline and filter ordering
+   4.3  ServiceFilter / TypeFilter / attribute dependency injection
+   4.4  Custom middleware (by request delegate, by convention, factory)
+   4.5  Run / Use / Map and pipeline ordering bugs
+   4.6  Error handling: exceptions vs the Result pattern (ProblemDetails)
+   4.7  CORS
+   4.8  CancellationToken and request cancellation (do not over-teach;
+        revisit with EF Core in Module 3)
+   >>> LAB: add global exception handling + validation filter, and prove
+             every error response is RFC 9457 ProblemDetails.
+
+  Session 5 - Identity, security and API lifecycle
+   5.1  Authentication vs authorization; the Identity service
+   5.2  JWT: token payload, claims, expiry, refresh tokens
+   5.3  HTTPS, TLS and HSTS (one session slide, not three)
+   5.4  API versioning strategies
+   5.5  Health checks (built-in + custom)
+   5.6  Background work: IHostedService vs BackgroundService; Quartz.NET
+   5.7  Observability: metrics, Prometheus, basic tracing
+   >>> LAB: protect the Orders endpoints with JWT, add versioning, add
+             /health and a Prometheus scrape endpoint.
+
+ MODULE 2 - DEPENDENCY INJECTION                                  [Sessions 6-7]
+ ZOOM LEVEL: code.  PREREQ: Module 1 (you have services to inject).
+ OUTPUT: a project whose object graph is explicit and testable.
+
+  Session 6 - Principles of DI
+   6.1  Dependency Injection: principle vs pattern vs framework
+   6.2  Inversion of Control and IoC containers
+   6.3  Tight coupling and the DI design pattern (constructor injection)
+   6.4  Types of DI: constructor / setter / interface / service locator
+   6.5  The D of SOLID = Dependency Inversion Principle (link to Session 20)
+   6.6  Why new-ing a dependency inside a class is the root of most of the
+        pain we spend the rest of the course removing
+
+  Session 7 - DI in ASP.NET Core
+   7.1  The built-in container: IServiceCollection, IServiceProvider,
+        ServiceDescriptor
+   7.2  Framework services vs application services
+   7.3  Important interfaces and classes (cheat sheet)
+   7.4  Service lifetimes: Singleton / Scoped / Transient -- and the
+        captive dependency bug
+   7.5  Keyed services
+   7.6  Singleton class vs static class
+   7.7  Multi-tenancy via DI
+   7.8  Resolving a service at startup
+   7.9  The composition root (this is the concept Clean Architecture needs)
+   >>> LAB: replace every `new X()` in the Orders code with registered
+             abstractions. Deliberately introduce a captive dependency,
+             let the validator catch it, then fix it.
+
+ MODULE 3 - ENTITY FRAMEWORK CORE                                 [Sessions 8-10]
+ ZOOM LEVEL: code + database.  PREREQ: Module 1 + Module 2 (AddDbContext).
+ OUTPUT: the API persists to a real database with migrations.
+
+  Session 8 - EF Core foundations
+   8.1  What is an ORM; what problem does it remove
+   8.2  EF Core vs Dapper vs raw ADO.NET (trade-offs, when each wins)
+   8.3  First DbContext, first DbSet, first SaveChanges
+   8.4  DbContext lifetime -- and why it is Scoped (callback to Session 7.4)
+   8.5  Saving data: change tracking, entity states, SaveChanges batching
+
+  Session 9 - Modelling the database
+   9.1  Conventions: what EF guesses correctly (and when guessing hurts)
+   9.2  Explicit configuration: Fluent API, IEntityTypeConfiguration,
+        data annotations, owned types
+   9.3  Relations: 1-1, 1-N, N-N; required vs optional; cascade delete
+   9.4  Owned types and table splitting (bridge to Value Objects, Session 27)
+   9.5  Inheritance mapping: TPH vs TPT (+ TPC)
+   9.6  Keys, alternate keys, views, hierarchies
+   9.7  Interceptors and SaveChanges hooks (auditing)
+   9.8  Migrations: add, apply, script, production strategy
+   >>> LAB: model the course project's schema, add auditing via an
+             interceptor, generate and apply the first migration.
+
+  Session 10 - Querying and performance
+  10.1  Querying and loading strategies (eager, explicit, lazy; AsNoTracking)
+  10.2  IQueryable vs IEnumerable -- the most common interview question
+  10.3  N+1 queries: detection and fixes
+  10.4  Split queries, projection, compiled queries
+  10.5  Transactions and concurrency tokens
+  10.6  CancellationToken end to end (closes Session 4.8)
+  >>> LAB: take a deliberately slow endpoint, measure it, fix N+1 and
+            projection, measure again. Keep the numbers as evidence.
+
+ MODULE 4 - HTTP CLIENT                                          [Sessions 11-12]
+ ZOOM LEVEL: code + network.  PREREQ: Module 2 (AddHttpClient), Module 1.
+ OUTPUT: a resilient integration with a third-party API.
+
+  Session 11 - Correct use of HttpClient
+  11.1  The naive `new HttpClient()` and why it is wrong
+  11.2  IHttpClientFactory: named, typed and per-type clients
+  11.3  Long-lived vs short-lived: DNS staleness and Port Exhaustion
+  11.4  PooledConnectionLifetime and SocketsHttpHandler
+  11.5  Which approach to use -- a decision table
+  11.6  DelegatingHandler for logging of outbound calls
+
+  Session 12 - Resilience and observability
+  12.1  Why remote calls fail (and fail differently than local calls)
+  12.2  Correlation IDs and distributed tracing across services
+  12.3  Retry policy, exponential backoff, jitter
+  12.4  Circuit breaker (and why retry without a breaker amplifies load)
+  12.5  Timeouts, bulkheads, hedging
+  12.6  Microsoft.Extensions.Http.Resilience / Polly v8 in .NET 10
+  >>> LAB: integrate a fake payment provider; kill the provider, prove the
+            circuit opens, prove the caller degrades gracefully.
+
+ MODULE 5 - DOCKER                                               [Sessions 13-14]
+ ZOOM LEVEL: runtime + infra.  PREREQ: Modules 1-4 (something to ship).
+ OUTPUT: `docker compose up` brings up API + database + cache.
+
+  Session 13 - Containers and images
+  13.1  What is a container; the namespaces + cgroups basis
+  13.2  Brief history of container technology
+  13.3  Virtual machines vs containers (cold start, isolation cost)
+  13.4  Docker architecture: client, daemon, registry, images, layers
+  13.5  Dockerfile: FROM, WORKDIR, COPY, RUN, ENTRYPOINT vs CMD,
+        multi-stage build, .dockerignore
+  13.6  Writing the .NET 10 API Dockerfile properly
+        (sdk -> aspnet chiseled images, non-root user, smaller layers)
+  13.7  Image efficiency: layer caching order, BuildKit
+  13.8  Scale up vs scale out; Docker use cases
+  >>> LAB: containerize the API. Compare image sizes of naive vs
+            multi-stage vs chiseled.
+
+  Session 14 - Composition and environments
+  14.1  docker compose: services, networks, volumes, depends_on, healthcheck
+  14.2  Environment variables and configuration precedence inside containers
+  14.3  Running SQL Server / PostgreSQL + Redis alongside the API
+  14.4  Docker on Windows: WSL2 backend, file sharing, performance
+  14.5  Dev Containers / DevPod: reproducible dev environments
+  14.6  Terminology and taxonomy recap
+  14.7  Where Docker stops and Kubernetes begins (one slide, be honest)
+  >>> LAB: compose file with api + db + cache; one command, whole stack.
+            Then switch the connection string by env var only.
+
+ MODULE 6 - SOFTWARE ARCHITECTURE                               [Sessions 15-17]
+ ZOOM LEVEL: zoom OUT.  PREREQ: Modules 1-5 (you have code to zoom out FROM).
+ OUTPUT: an architecture decision record (ADR) for the course project.
+ WARNING: this is the theory module. It works ONLY because it comes after
+          the code modules -- every concept is demonstrated on code the
+          students already own. Keep it under ~10% of total hours or the
+          class disengages.
+
+  Session 15 - Architecture foundations
+  15.1  What is software architecture (structure, characteristics,
+        decisions, principles)
+  15.2  Architecture vs design; architecture pattern vs architecture style
+  15.3  Architectural thinking; technical breadth vs technical depth
+  15.4  Modularity
+  15.5  Architecture characteristics (the "-ilities") and their types
+  15.6  The laws of software architecture ("everything is a trade-off")
+  15.7  Expectations of an architect; the Frozen Caveman antipattern
+  15.8  Architecture decisions and decision records
+  >>> PAYOFF: 15.6 and 15.8 explain the exact choices made in Modules 1-5.
+
+  Session 16 - Architectural styles
+  16.1  The style catalog: the map of the whole landscape
+  16.2  Layered architecture style
+  16.3  Pipeline architecture style
+  16.4  Microkernel architecture style
+  16.5  Service-based architecture style
+  16.6  Event-driven architecture style; asynchronous capabilities
+  16.7  Monolith vs microservices: when the monolith is the right answer
+  16.8  History of architecture styles; Hexagonal / Onion / Ports & Adapters
+  16.9  CQRS and MediatR (preview; detailed in Session 22)
+  >>> LAB: choose a style for the course project and defend it in one page
+            against the characteristics that matter; note what would change
+            your mind.
+
+  Session 17 - Microservice design concerns  [ADVANCED / OPTIONAL]
+  17.1  Decomposition: by business capability, by subdomain (links to DDD)
+  17.2  Data isolation; database per service
+  17.3  Orchestration vs choreography; sagas
+  17.4  Resilience, service discovery, scaling
+  17.5  The importance of data in architecture; sharding; correlation IDs
+  17.6  The Strangler pattern
+  >>> Keep this module optional. Do not let it delay Modules 8-9.
+
+ MODULE 7 - THE C4 MODEL                                        [Sessions 18-19]
+ ZOOM LEVEL: notation.  PREREQ: Module 6 (you have architectures to draw).
+ OUTPUT: four C4 diagrams for the course project.
+
+  Session 18 - The abstraction hierarchy
+  18.1  What the C4 model is and the problem it solves
+  18.2  Abstraction: why one diagram cannot serve every audience
+  18.3  Software System
+  18.4  Container and container types
+        (name clash alert: a C4 container is NOT a Docker container.
+         Docker is only one possible *implementation* of a C4 container --
+         this trips up every class, address it explicitly.)
+  18.5  Component
+  18.6  Code
+  18.7  Component vs Code: when a code diagram stops being useful
+
+  Session 19 - The four diagrams
+  19.1  System context diagram
+  19.2  Container diagram
+  19.3  Component diagram
+  19.4  Code diagram (and why most teams stop at levels 2-3)
+  19.5  Notation, legend, and keeping diagrams alive (diagrams as code:
+        Mermaid / Structurizr / PlantUML)
+  >>> LAB: draw L1 -> L2 -> L3 for the course project, then annotate which
+            Clean Architecture project (Module 8) each C4 Component maps to.
+
+ MODULE 8 - CLEAN ARCHITECTURE                                  [Sessions 20-23]
+ ZOOM LEVEL: internal structure of ONE container.  PREREQ: Modules 1-3
+ (you refactor real code) + Module 2 (composition root) + Module 7 (you know
+ which container you are structuring).
+ OUTPUT: the course project refactored into Domain / Application /
+ Infrastructure / Presentation.
+
+  Session 20 - The pattern and its only rule
+  20.1  What is Clean Architecture (and what it is not)
+  20.2  The four layers
+  20.3  The Dependency Rule -- and why it is the only rule that matters
+  20.4  Advantages and disadvantages (be honest about the cost for a simple
+        CRUD app; this is the class's favourite objection)
+  20.5  Stable dependency and stable abstraction
+  20.6  Package cohesion principles
+  20.7  Tooling: enforcing the dependency rule in CI
+        (project references + architecture tests / ArchUnitNET / NDepend)
+
+  Session 21 - The Domain layer
+  21.1  What belongs in the Domain layer (and what must never)
+  21.2  Entities: identity + behaviour
+  21.3  Value Objects: equality, immutability, no identity
+  21.4  Storing Value Objects in the database (owned types / value
+        converters -- callback to Session 9.4)
+  21.5  Aggregates, and why they exist
+  21.6  Golden rules of aggregate design
+  21.7  Anemic vs rich domain model -- the "why" of this entire module
+  21.8  Domain events (preview of Session 28)
+
+  Session 22 - Application and Infrastructure layers
+  22.1  The Application layer: use cases / interactors
+  22.2  Application contracts: interfaces it needs, DTOs it returns
+  22.3  Where validation lives (request validation vs domain invariants)
+  22.4  Where transactions live
+  22.5  CQRS and MediatR: commands, queries, handlers, pipeline behaviours
+  22.6  The Result pattern revisited (callback to Session 4.6)
+  22.7  The Infrastructure layer: EF Core implementations of Application
+        contracts, outbound HTTP (callback to Module 4), file storage
+  22.8  DI across project boundaries: the composition root wiring
+        (callback to Session 7.9 -- this is where it all clicks)
+  22.9  The Presentation layer: controllers / minimal APIs map to use cases
+        and nothing else
+
+  Session 23 - Case study: refactoring the course project
+  23.1  Big-bang vs incremental refactoring (and why incremental wins)
+  23.2  Step-by-step extraction: Domain -> Application -> Infrastructure ->
+        Presentation
+  23.3  Testing at the seams: unit tests on Domain, integration on Infra
+  23.4  Common mistakes: leaky abstractions, DTO explosion, "clean" but
+        still anemic, EF Core packages leaking into the Domain project
+  >>> ASSESSMENT: the refactor IS the assessment. Students present their
+            before/after dependency graph and justify each boundary.
+
+ MODULE 9 - DOMAIN-DRIVEN DESIGN                               [Sessions 24-28]
+ ZOOM LEVEL: the deepest layer.  PREREQ: Module 8 (the Domain project
+ exists) + Module 3 (EF Core owned types / value converters) + Module 6
+ (bounded contexts).
+ OUTPUT: a modelled problem domain, not a CRUD screen.
+
+  Session 24 - Why DDD, and strategic design part 1
+  24.1  What DDD is; the software crisis and complexity
+  24.2  DDD vs microservices (DDD is NOT a deployment strategy)
+  24.3  Strategic vs tactical design
+  24.4  What is a domain; the business domain
+  24.5  Subdomains; core / supporting / generic; subdomain distilling
+  24.6  Complexity: when DDD pays for itself and when it is over-engineering
+
+  Session 25 - Strategic design part 2
+  25.1  Communicating with domain experts; what is a model
+  25.2  Ubiquitous Language (and how it shows up in class/method names)
+  25.3  Bounded Context: definition and criteria
+  25.4  Bounded Context vs Subdomain
+  25.5  Context mapping: partnership, shared kernel, conformist,
+        anti-corruption layer, open-host service, bubble context
+  >>> LAB: draw a context map of the course project domain. Name every
+            context, then map each one to a C4 container (Module 7).
+
+  Session 26 - Implementing business logic
+  26.1  Life cycle of domain objects
+  26.2  Transaction Script and its problems
+  26.3  Active Record
+  26.4  Domain Model: the three compared on the same use case
+  26.5  The DDD cycle
+
+  Session 27 - Tactical design (inside the Clean Architecture Domain project)
+  27.1  Entities: aggregate roots vs entities; strongly-typed IDs; equality
+  27.2  Value Objects and their persistence (callback to 21.4 / 9.4)
+  27.3  Aggregates: boundaries, invariants, references by ID only
+  27.4  Golden rules revisited; communication between aggregates
+  27.5  Mapping an aggregate to EF Core: one aggregate = one transaction,
+        no navigations across aggregate boundaries
+  27.6  Domain Services: when behaviour belongs to no single entity
+  27.7  Factories and encapsulated collections
+  >>> LAB: replace an anemic entity from the course project with a real
+            aggregate. Invalid state must become unrepresentable.
+
+  Session 28 - Domain events and integration
+  28.1  Domain events vs integration events
+  28.2  Raising, collecting and dispatching domain events
+  28.3  Publishing integration events (outbox pattern preview;
+        RabbitMQ / Kafka)
+  28.4  The anti-corruption layer in practice
+  28.5  Testing a rich domain model
+  >>> FINAL LAB: one feature end to end -- "HTTP request -> use case ->
+            aggregate -> database -> integration event" -- touching all
+            nine modules in a single story.
+
+ MODULE 10 - CAPSTONE AND FRONTEND INTEGRATION                 [Sessions 29-30]
+ NOTE: Next.js is in the course title but NOT in the topic list you gave me.
+ See PART F. The sessions below are the minimum bridge.
+
+  29.1  Consuming the API from Next.js: fetch, Server Components,
+        Server Actions, route handlers, RSC data flow
+  29.2  Auth from the frontend: cookie vs bearer token, CORS revisited
+  29.3  Error handling, loading and streaming; ProblemDetails on the client
+  29.4  Environment configuration and the API base URL
+  29.5  Deployment: containerized API + Next.js behind a reverse proxy, TLS
+  30.1  Final project presentation and code review against all nine modules
+
+
+================================================================================
+ PART C - DEPENDENCY MAP  (what must be taught before what)
+================================================================================
+
+ If you must reorder any module, respect these hard arcs (A -> B reads
+ "A must be taught before B"). Breaking one of these is the single biggest
+ cause of confused students.
+
+   HTTP / REST  ---------------> everything
+   ASP.NET Core ---------------> DI (you need services to inject)
+   ASP.NET Core ---------------> EF Core (DbContext is registered in DI)
+   DI -------------------------> EF Core (AddDbContext)
+   DI -------------------------> HttpClient (AddHttpClient)
+   DI -------------------------> Clean Architecture (composition root)
+   EF Core --------------------> Clean Architecture (Infrastructure layer)
+   EF Core --------------------> DDD tactical (owned types, converters)
+   HttpClient -----------------> Docker (optional, but a realistic app)
+   Module 1-4 (working code) --> Software Architecture (something to
+                                 abstract over)
+   Software Architecture ------> C4 (something to draw)
+   C4 -------------------------> Clean Architecture (which container?)
+   Clean Architecture ---------> DDD tactical (which project?)
+   DDD strategic <-------------> Software Architecture (interchangeable;
+                                 both talk about boundaries)
+
+ SOFT arcs (nice to have, safe to break):
+   HttpClient  -> Resilience/Microservices
+   DDD strategic -> Architecture / Microservice module
+   Docker      -> any later module (deployment story)
+
+ ---------------------------------------------------------------------------
+ THREE COMMON ORDERINGS AND WHAT THEY COST
+ ---------------------------------------------------------------------------
+ A. THIS SYLLABUS (code -> infra -> architecture -> DDD)
+    + Highest engagement; every concept lands on known code.
+    + Student leaves week 5 with a working, containerized API.
+    - Theory is concentrated at the end; if the course is cut short, the
+      student never sees the architecture part. Mitigate by moving Modules
+      6-7 to week 3 as a "half-session break".
+
+ B. ARCHITECTURE-FIRST (Architecture -> C4 -> Clean Arch -> DI -> EF -> ...)
+    + Popular in academic courses; looks rigorous on a syllabus.
+    - Students are asked to appreciate the structure of code they have never
+      written. Dropout spikes in sessions 1-3. Only works with a strong
+      "read this real repo" case study from day one.
+
+ C. INTERLEAVED (each code module immediately followed by its architecture)
+    + Best long-term retention: DI/EF -> then "where does this live in Clean
+      Architecture?" in the same week.
+    - Requires more preparation (you refactor the project 4 times instead of
+      once) and risks leaving the project in a half-migrated state.
+
+ RECOMMENDATION: use A, and if the course is long enough, borrow the best of
+ C by inserting Session 20 (Dependency Rule) right after Module 2, then doing
+ the full refactor in Module 8. The dependency rule is the ONLY Clean
+ Architecture concept that benefits from being taught early.
+
+
+================================================================================
+ PART D - MAPPING TO THE VAULT  (delivery checklist)
+================================================================================
+ Every topic above already has notes in this vault. Use each folder's
+ "00 - Index.md" as the checklist for the session.
+
+  MODULE                          VAULT FOLDER                    NOTES
+  ------------------------------  ------------------------------  -----
+  1. REST API with ASP.NET Core   REST API with ASP.NET Core      100
+  2. Dependency Injection         Dependancy Injection             13
+  3. Entity Framework Core        Entity Framework                 17
+                                  (+ Ado.net for Session 8.2)      11
+  4. HTTP Client                  Http Client                      11
+  5. Docker                       Docker                           11
+  6. Software Architecture        Architecture                     33
+                                  (+ Microservice for Session 17)   18
+  7. C4 Model                     C4 Model                         10
+  8. Clean Architecture           Clean Architecture               18
+  9. Domain-Driven Design         Domain Driven Design             45
+  10. Capstone                    System Design (optional refs)    54
+
+  Prerequisites already in the vault that this syllabus ASSUMES (assign as
+  pre-reading rather than teaching from scratch):
+    - CSharp                -> assumed prerequisite
+    - Async-Thread-Parallel -> assumed; CancellationToken shows up in 4.8
+    - Database              -> SQL basics; EF Core Session 8.2 assumes it
+    - Redis                 -> only for Docker Session 14.3
+    - RabbitMq              -> only for DDD Session 28.3
+    - DotnetNet Aspire      -> excellent DEPLOYMENT finale after Module 5
+                               (a modern alternative to raw compose)
+    - System Design         -> do NOT duplicate; it overlaps Modules 6-7
+
+
+================================================================================
+ PART E - ASSESSMENT / INTERVIEW QUESTIONS PER MODULE
+================================================================================
+ Use one module's set as a 5-minute opening quiz the following week.
+
+  M1  Why is PUT idempotent while POST usually is not? What breaks if a
+      client retries a POST?
+      Which status code for "created" -- and which header must accompany it?
+      Attribute vs filter vs middleware: what runs, and in what order?
+      Why is a "RESTful" API more about constraints than about JSON?
+
+  M2  Singleton vs Scoped vs Transient. Give a service of each kind.
+      What is a captive dependency and what symptom does it produce?
+      Why is the service locator considered an anti-pattern even though it
+      "works"?
+
+  M3  IQueryable vs IEnumerable -- where does the query actually execute?
+      What is an N+1 query, and how do you prove it exists in a log?
+      Why is DbContext Scoped and not Singleton?
+      TPH vs TPT: what does each cost you in queries and in schema?
+
+  M4  Why not `new HttpClient()` per request? Name the exact resource that
+      gets exhausted.
+      How do long-lived clients cause stale DNS, and how do you fix it?
+      Why is a retry policy without a circuit breaker dangerous?
+
+  M5  VM vs container: what is shared with the host and what is not?
+      Image vs container vs layer -- and why does build order matter?
+      How does a 400 MB SDK image become a small production image?
+
+  M6  Pick three architecture characteristics for THIS system and justify
+      them against the code you wrote in Modules 1-5.
+      When is a monolith the correct architecture?
+      What does "everything is a trade-off" change about your ADR?
+
+  M7  What is a C4 container, and why is it NOT a Docker container?
+      Which C4 level do you show a product owner, and which a new developer?
+
+  M8  State the Dependency Rule. Which direction may project references
+      point, and what enforces it?
+      Why does EF Core live in Infrastructure and not in Domain?
+      Where does validation belong: request, application, or domain? Why?
+      Why is "clean but anemic" still a failure?
+
+  M9  Subdomain vs bounded context. Core vs supporting vs generic.
+      Why may an aggregate reference another aggregate only by ID?
+      Transaction Script vs Domain Model: which for a CRUD admin panel?
+      Domain event vs integration event -- and where is each published?
+
+
+================================================================================
+ PART F - OPEN QUESTIONS TO SETTLE BEFORE FINALIZING THE COURSE
+================================================================================
+
+ 1. NEXT.JS.
+    The title says "with .NET 10 AND Next.js", but none of the nine topics
+    you listed covers the frontend. Module 10 above is only a bridge.
+    Decide one of:
+      (a) Next.js is a separate Module 11 -- App Router, Server Components,
+          Server Actions, data fetching, auth, deployment. Cleanest, but it
+          roughly doubles the course.
+      (b) Next.js is used as "the client" from Session 3 onward (consume the
+          API in the browser as you build it), with a short production
+          module at the end. Keeps the title honest, costs ~2 sessions.
+      (c) Next.js is a prerequisite / separate course and this one is
+          backend-only. Then rename the course to match its content --
+          otherwise students arrive expecting frontend.
+
+ 2. PERSISTENCE ENGINE.
+    SQL Server (classic, but the Linux container is heavy and licensing is
+    awkward in student labs) vs PostgreSQL (light container, ideal for the
+    Docker module). Choose ONE for the entire course: switching mid-course
+    invalidates every migration and breaks the Docker lab.
+
+ 3. AUTH DEPTH.
+    Session 5.2 currently assumes JWT only. A full Duende IdentityServer /
+    OpenIddict / ASP.NET Core Identity module (cookies, refresh rotation,
+    external providers, scopes) is a 2-session topic of its own. Decide
+    whether it is in scope or "pointed at" only.
+
+ 4. HOURS AND CADENCE.
+    The ordering above assumes roughly 30 sessions of ~3 hours. If you have
+    far fewer, the recommended cut is:
+       - drop Session 17 entirely (advanced/optional)
+       - compress Module 5 (Docker) to a single session
+       - merge 15.1-15.5 into one session
+       - KEEP Modules 8 and 9 intact -- architectural design is what the
+         course is named for and the part students cannot self-teach.
+    The module that should never be cut is Module 2 (DI): everything after
+    it silently depends on it.
+
+ 5. .NET 10 SPECIFICS WORTH PINNING DOWN NOW (so all demo code is
+    consistent across the whole course):
+       - Minimal APIs vs controllers as the default in Module 1
+       - Native AOT / trimming: what it forbids (reflection-based
+         serialization, dynamic DI registration patterns)
+       - Chiseled container images in Session 13.6
+       - Built-in OpenAPI document generation instead of Swashbuckle
+       - Microsoft.Extensions.Http.Resilience (Polly v8) instead of Polly v7
+       - HybridCache / output caching for the Session 10 performance lab
+       - .NET Aspire as an optional "what modern composition looks like"
+         finale after Module 5
+
+================================================================================
+ END OF SYLLABUS
+================================================================================
+ ONE course project, built nine times from nine angles:
+
+   HTTP  ->  API  ->  DI  ->  EF Core  ->  HttpClient  ->  Docker
+         ->  Architecture  ->  C4  ->  Clean Architecture  ->  DDD
+
+ Each module changes the SAME repository, so by session 28 the student owns
+ a project they understand from the socket up to the bounded context.
+================================================================================
+

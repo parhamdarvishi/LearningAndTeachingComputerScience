@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CSharp/12 - Class Members and Properties.md",
+                "file": "Dependancy Injection/06 - Framework Services and Application Services.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "12 - Class Members and Properties"
+              "title": "06 - Framework Services and Application Services"
             }
           },
           {
@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Untitled.md",
+                "file": "Dependancy Injection/01 - Dependency Injection Principles.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Untitled"
+              "title": "01 - Dependency Injection Principles"
             }
           }
         ],
@@ -98,7 +98,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 403.8999938964844
   },
   "right": {
     "id": "b35cb9c5b6742f1f",
@@ -203,44 +203,44 @@
       "bases:Create new base": false
     }
   },
-  "active": "99ff80ed55fba5fe",
+  "active": "b0829da6c1e6d590",
   "lastOpenFiles": [
-    "CSharp/12 - Class Members and Properties.md",
-    "Untitled.md",
-    "CSharp/09 - Encapsulation.md",
-    "CSharp/07 - OOP Four Pillars.md",
-    "CSharp/04 - How to Develop OOP Applications.md",
-    "CSharp/03 - Software Design Principles.md",
-    "CSharp/02 - Programming Paradigms.md",
-    "CSharp/01 - Windows Applications.md",
-    "CSharp/10 - Composition and Aggregation.md",
+    "12_Fullstack_DotNet10_Nextjs_Syllabus.txt",
+    "Dependancy Injection/00 - Index.md",
     "CSharp/00 - Index.md",
-    "Docker/02 - What is a Container.md",
+    "Linux/24 - Users and Groups in Linux.md",
+    "Linux/25 - Linux Permissions - chmod, chown, stat and Special Bits.md",
+    "Linux/26 - Cheat Sheet and Gotchas.md",
+    "Linux/_lint.py",
+    "Untitled.md",
+    "Linux/23 - apt - Advanced Package Tool and Disk Hygiene.md",
+    "Linux/22 - dpkg - The Low-level Package Manager.md",
+    "Linux/21 - wget - Downloading Files.md",
+    "Linux/20 - Compression vs Archiving - gzip, bzip2, xz, zip, 7z, tar.md",
+    "Linux/19 - vi and vim.md",
+    "Linux/18 - grep and Regular Expressions.md",
+    "Linux/17 - dos2unix - CRLF, BOM and Line Endings.md",
+    "Linux/16 - sed - Stream Editing and Streams.md",
+    "Linux/15 - tr - Translating and Deleting Characters.md",
+    "Linux/14 - find - Searching and Acting on Files.md",
+    "Linux/13 - less, head and tail.md",
+    "Linux/12 - Verbose Mode - -v Everywhere, watch and pv.md",
+    "Linux/11 - Input Output Streams and Redirection.md",
+    "Linux/10 - SSHTunnel and Sanctioned Software.md",
+    "Linux/09 - Who Cannot Log In on Linux.md",
+    "Linux/08 - Package Tree - dpkg -L, apt-file, tree, pstree.md",
+    "Linux/07 - Recursive Copy and Verify - cp -r, diff -r, rsync.md",
+    "Linux/06 - rm, -i and -f - How Never to Delete by Accident.md",
+    "Linux/05 - cp, mv, rm - Moving Around Safely.md",
+    "Linux/_css/linux-notes.css",
+    "Linux/_css",
+    "sedsw5LbT",
+    "sedyWLES2",
+    "sedP5uEFi",
+    "sed5BnVRk",
     "CSharp/سرفصل دوره سی‌شارپ.txt",
     "Forward Deployed Engineer",
     "OS",
-    "Docker/01 - What is Docker.md",
-    "Docker/00 - Index.md",
-    "REST API with ASP.NET Core/REST API with ASP.NET Core.md",
-    "REST API with ASP.NET Core/42 - Before You Start a Project.md",
-    "REST API with ASP.NET Core/66 - Serilog.md",
-    "CSharp/33 - Immutable Types.md",
-    "Domain Driven Design/15 - What is a Model.md",
-    "Domain Driven Design/25 - Anti-Corruption Layer.md",
-    "Domain Driven Design/24 - Conformist.md",
-    "Domain Driven Design/23 - Shared Kernel.md",
-    "Domain Driven Design/22 - Partnership.md",
-    "Domain Driven Design/18 - Bounded Context Criteria.md",
-    "Domain Driven Design/17 - Bounded Context (Definition).md",
-    "Domain Driven Design/16 - Bounded Context (Part 1).md",
-    "Domain Driven Design/04 - DDD vs Microservices.md",
-    "RabbitMq/_check_tmp.py",
-    "RabbitMq/_css/rabbitmq-notes.css",
-    "RabbitMq/_css",
-    "RabbitMq",
-    "C4 Model",
-    "System Design",
-    "Microservice/_css/microservice-notes.css",
     "REST API with ASP.NET Core/Images/ApiTypes.png"
   ]
 }
