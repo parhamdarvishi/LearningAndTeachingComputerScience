@@ -204,6 +204,7 @@
   },
   "active": "42d51a9ee496924b",
   "lastOpenFiles": [
+    "yaml-check.mjs",
     "render-debug16.mjs",
     "render-debug15.mjs",
     "render-debug14.mjs",
@@ -214,7 +215,6 @@
     "render-debug9.mjs",
     "render-debug8.mjs",
     "render-debug7.mjs",
-    "render-debug6.mjs",
     "node_modules/vfile-message/readme.md",
     "node_modules/vfile/readme.md",
     "node_modules/unist-util-visit-parents/readme.md",
