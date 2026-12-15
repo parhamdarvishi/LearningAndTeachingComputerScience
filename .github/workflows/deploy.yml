@@ -29,6 +29,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Validates that GitHub Pages is enabled and set to "GitHub Actions" source.
+      # Requires the one-time repo setting:
+      #   Settings > Pages > Build and deployment > Source: GitHub Actions
+      # (Doing it from CI would need a PAT with admin rights via the `enablement`
+      # input, which the default GITHUB_TOKEN does not have.)
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

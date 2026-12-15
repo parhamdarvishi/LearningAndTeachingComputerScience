@@ -217,7 +217,16 @@ npm ci
 npm run docs:build
 ```
 
-Enable **Settings → Pages → Source: GitHub Actions**. The canonical host is
+**Prerequisite — enable Pages once before the first deploy.** Open
+`https://github.com/<owner>/<repo>/settings/pages` and set
+**Build and deployment → Source → GitHub Actions**, then save. The workflow
+cannot do this for you: creating a Pages site via the API requires repo admin
+rights, which the default `GITHUB_TOKEN` does not have. If Pages is not
+enabled, the run fails at the `Setup Pages` step (`actions/configure-pages`)
+with *"Get Pages site failed … Not Found"* (HTTP 404) — enable it and re-run
+the workflow.
+
+The canonical host is
 set in `scripts/lib/i18n-config.mjs` (`SITE.hostname`) and `SITE_HOST` in
 `docs/.vitepress/config.mts`; update both if you publish elsewhere.
 
