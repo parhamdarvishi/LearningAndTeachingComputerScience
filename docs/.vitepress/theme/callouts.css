@@ -1,0 +1,113 @@
+/* ─────────────────────────────────────────────────────────────
+   Obsidian callouts, inline tags and palette overrides
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --vp-c-brand-1: #2f7e6c;
+  --vp-c-brand-2: #3a9480;
+  --vp-c-brand-3: #4aa591;
+  --vp-c-brand-soft: rgba(47, 126, 108, 0.14);
+
+  --vp-callout-info: #3b82c4;
+  --vp-callout-tip: #2f9e74;
+  --vp-callout-success: #2f9e74;
+  --vp-callout-warning: #d0972a;
+  --vp-callout-danger: #d0453f;
+  --vp-callout-important: #8a5cd1;
+  --vp-callout-quote: #7c8794;
+  --vp-callout-example: #3b82c4;
+  --vp-callout-abstract: #2f7e6c;
+}
+
+.dark {
+  --vp-c-brand-1: #5cc7ad;
+  --vp-c-brand-2: #4bb69d;
+  --vp-c-brand-3: #3aa08a;
+  --vp-c-brand-soft: rgba(92, 199, 173, 0.16);
+
+  --vp-callout-info: #6aa9e0;
+  --vp-callout-tip: #5bc79b;
+  --vp-callout-success: #5bc79b;
+  --vp-callout-warning: #e3b25a;
+  --vp-callout-danger: #e87872;
+  --vp-callout-important: #b48be8;
+  --vp-callout-quote: #9aa5b1;
+  --vp-callout-example: #6aa9e0;
+  --vp-callout-abstract: #5cc7ad;
+}
+
+/* ── Obsidian callouts → VitePress custom container ─────────── */
+
+.vp-callout {
+  --callout-accent: var(--vp-callout-info);
+  margin: 1.15rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--callout-accent) 30%, transparent);
+  border-left: 4px solid var(--callout-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--callout-accent) 7%, transparent);
+}
+
+.vp-callout__title {
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+  color: var(--callout-accent);
+  line-height: 1.4;
+}
+
+.vp-callout > *:last-child {
+  margin-bottom: 0;
+}
+
+.vp-callout > *:first-child:not(.vp-callout__title) {
+  margin-top: 0;
+}
+
+.vp-callout p {
+  margin: 0.45rem 0;
+}
+
+.vp-callout ul,
+.vp-callout ol {
+  margin: 0.4rem 0;
+  padding-left: 1.3rem;
+}
+
+.vp-callout li {
+  margin: 0.2rem 0;
+}
+
+.vp-callout--abstract { --callout-accent: var(--vp-callout-abstract); }
+.vp-callout--info { --callout-accent: var(--vp-callout-info); }
+.vp-callout--note { --callout-accent: var(--vp-callout-info); }
+.vp-callout--example { --callout-accent: var(--vp-callout-example); }
+.vp-callout--tip { --callout-accent: var(--vp-callout-tip); }
+.vp-callout--success { --callout-accent: var(--vp-callout-success); }
+.vp-callout--warning { --callout-accent: var(--vp-callout-warning); }
+.vp-callout--danger { --callout-accent: var(--vp-callout-danger); }
+.vp-callout--important { --callout-accent: var(--vp-callout-important); }
+.vp-callout--question { --callout-accent: var(--vp-callout-important); }
+.vp-callout--todo { --callout-accent: var(--vp-callout-info); }
+.vp-callout--summary { --callout-accent: var(--vp-callout-abstract); }
+.vp-callout--quote { --callout-accent: var(--vp-callout-quote); }
+
+/* quote-style callouts: no coloured background, just a bar */
+.vp-callout--quote {
+  background: transparent;
+  border-color: transparent;
+  border-left-color: var(--callout-accent);
+}
+
+/* ── Inline tags (#clean-architecture/domain-layer) ─────────── */
+
+.vp-tag {
+  display: inline-block;
+  padding: 0.05em 0.5em;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  white-space: nowrap;
+}

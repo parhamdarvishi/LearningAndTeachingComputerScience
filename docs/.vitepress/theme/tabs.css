@@ -1,0 +1,225 @@
+/* ─────────────────────────────────────────────────────────────
+   Tabs: TopicTabs (home + /topics) and ChapterTabs (above notes)
+   ───────────────────────────────────────────────────────────── */
+
+/* ── TopicTabs ──────────────────────────────────────────────── */
+
+.vp-topic-tabs {
+  max-width: 1152px;
+  margin: 2.5rem auto 3rem;
+  padding: 0 24px;
+}
+
+.vp-topic-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.15rem;
+}
+
+.vp-topic-tabs__tab {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.vp-topic-tabs__tab:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-2);
+}
+
+.vp-topic-tabs__tab.is-active {
+  color: var(--vp-c-bg);
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-topic-tabs__panel {
+  padding: 1.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-topic-tabs__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.vp-topic-tabs__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  border-top: none;
+  padding-top: 0;
+}
+
+.vp-topic-tabs__summary {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.vp-topic-tabs__open {
+  flex: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-bg);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.vp-topic-tabs__open:hover {
+  background: var(--vp-c-brand-2);
+}
+
+.vp-topic-tabs__meta {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.35rem 0 1.1rem;
+  color: var(--vp-c-text-3);
+  font-size: 0.82rem;
+}
+
+.vp-topic-tabs__section {
+  margin-top: 1.1rem;
+}
+
+.vp-topic-tabs__section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  letter-spacing: 0.01em;
+}
+
+.vp-topic-tabs__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.5rem;
+}
+
+.vp-topic-tabs__card {
+  display: block;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.vp-topic-tabs__card:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-2);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .vp-topic-tabs__head {
+    flex-direction: column;
+  }
+  .vp-topic-tabs__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── ChapterTabs (tab strip above every note) ─────────────────── */
+
+.vp-chapter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 0.82rem;
+}
+
+.vp-chapter-tabs__home {
+  flex: none;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.vp-chapter-tabs__home:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-chapter-tabs__sep {
+  flex: none;
+  color: var(--vp-c-text-3);
+}
+
+.vp-chapter-tabs__list {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 0.1rem;
+}
+
+.vp-chapter-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.vp-chapter-tabs__tab:hover {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+}
+
+.vp-chapter-tabs__tab.is-active {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  font-weight: 600;
+}
+
+.vp-chapter-tabs__num {
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-text-3);
+  font-size: 0.78em;
+}
+
+.vp-chapter-tabs__tab.is-active .vp-chapter-tabs__num {
+  color: var(--vp-c-brand-1);
+}
+
+@media (max-width: 960px) {
+  .vp-chapter-tabs__label {
+    display: none;
+  }
+  .vp-chapter-tabs__tab.is-active .vp-chapter-tabs__label {
+    display: inline;
+  }
+}
