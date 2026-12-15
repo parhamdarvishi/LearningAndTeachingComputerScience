@@ -8,26 +8,26 @@
         "type": "tabs",
         "children": [
           {
-            "id": "68a7f77f9bacf526",
+            "id": "42d51a9ee496924b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "CSharp/12 - Class Members and Properties.md",
-                "mode": "preview",
-                "source": false
+                "file": "Untitled.md",
+                "mode": "source",
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "12 - Class Members and Properties"
+              "title": "Untitled"
             }
           },
           {
-            "id": "99ff80ed55fba5fe",
+            "id": "3268ee71e1cfb638",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "C4 Model/C4 Model.md",
+                "file": "Welcome.md",
                 "mode": "source",
                 "source": false
               },
@@ -51,6 +51,10 @@
           }
         ],
         "currentTab": 2
+              "title": "Welcome"
+            }
+          }
+        ]
       }
     ],
     "direction": "vertical"
@@ -112,7 +116,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 403.8999938964844
   },
   "right": {
     "id": "b35cb9c5b6742f1f",

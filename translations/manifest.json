@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "entries": {
+    "fa:linux/03-watch-and-wc": {
+      "lang": "fa",
+      "translationKey": "linux/03-watch-and-wc",
+      "sourceFile": "Linux/03 - watch and wc.md",
+      "sourceLang": "en",
+      "sourceHash": "ccfe4612115eb67dfd3646e8682b496d5c0906dee417c59a978474f08d8d5f91",
+      "sourceModified": "2026-12-15T13:29:06.886Z",
+      "file": "content/fa/linux/03-watch-and-wc.md",
+      "status": "approved",
+      "model": "manual",
+      "units": null,
+      "structuralProblems": [],
+      "createdAt": "2026-12-15T13:29:06.889Z",
+      "updatedAt": "2026-12-15T13:29:06.889Z",
+      "reviewedAt": "2026-12-15T13:29:06.889Z"
+    }
+  }
+}
