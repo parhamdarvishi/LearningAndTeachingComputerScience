@@ -51,22 +51,36 @@ export function walkAssets(dir, out = []) {
   return out;
 }
 
-/** Assets of the vault, limited to the topic folders (skipping ignored dirs). */
+/**
+ * Assets of the vault, limited to the top-level vault folders (skipping
+ * ignored dirs like docs/, node_modules/ …).
+ *
+ * Unlike notes, an asset folder does not need any Markdown inside it: the
+ * vault keeps images in a shared `Attachments/` folder (no notes there), and
+ * those images are embedded from notes in other topics with `![[../Attachments/x.png]]`.
+ */
 export function listVaultAssets() {
   const out = [];
-  for (const folder of listTopicFolders()) {
+  for (const folder of listTopicFolders({ assets: true })) {
     walkAssets(path.join(ROOT, folder), out);
   }
   return out;
 }
 
-/** Top-level vault folders that contain at least one note. */
-export function listTopicFolders() {
+/**
+ * Top-level vault folders that contain at least one note.
+ * With `assets: true` also include folders that hold assets only
+ * (e.g. the shared `Attachments/` image folder).
+ */
+export function listTopicFolders({ assets = false } = {}) {
   return fs
     .readdirSync(ROOT, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !IGNORED_DIRS.has(e.name))
     .map((e) => e.name)
-    .filter((name) => walkMarkdown(path.join(ROOT, name)).length > 0)
+    .filter((name) => {
+      const dir = path.join(ROOT, name);
+      return walkMarkdown(dir).length > 0 || (assets && walkAssets(dir).length > 0);
+    })
     .sort((a, b) => a.localeCompare(b));
 }
 

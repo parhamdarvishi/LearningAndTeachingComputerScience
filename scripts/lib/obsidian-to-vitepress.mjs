@@ -52,8 +52,11 @@ const FENCE_RE = /^(\s*)(`{3,}|~{3,})(.*)$/;
  * @param {string} body         markdown body (frontmatter already stripped)
  * @param {(target:string, fragment?:string)=>string|null} resolveLink
  *        returns the VitePress-relative URL for a wikilink target, or null if unknown
+ * @param {(target:string)=>string|null} [resolveAsset]
+ *        returns the VitePress-relative URL for an embedded media target
+ *        (`![[…png]]`), or null if unknown
  */
-export function transformObsidian(body, resolveLink) {
+export function transformObsidian(body, resolveLink, resolveAsset = null) {
   const lines = body.replace(/\r\n?/g, '\n').split('\n');
   const out = [];
   let fence = null; // { marker, lang }
@@ -123,7 +126,7 @@ export function transformObsidian(body, resolveLink) {
       continue;
     }
 
-    out.push(transformLine(line, resolveLink));
+    out.push(transformLine(line, resolveLink, resolveAsset));
   }
 
   let text = out.join('\n');
@@ -140,11 +143,11 @@ function isInlineFence(fm) {
   return fm[3].includes(fm[2][0].repeat(3));
 }
 
-function transformLine(line, resolveLink) {
+function transformLine(line, resolveLink, resolveAsset) {
   if (!line.includes('`')) {
     let out = escapeVueInterpolation(line);
     out = escapeRawHtmlTags(out);
-    out = convertWikilinks(out, resolveLink);
+    out = convertWikilinks(out, resolveLink, resolveAsset);
     out = convertTags(out);
     return finishHtmlLine(out);
   }
@@ -164,7 +167,7 @@ function transformLine(line, resolveLink) {
       if (p.code) return p.text;
       let out = escapeVueInterpolation(p.text);
       out = escapeRawHtmlTags(out);
-      out = convertWikilinks(out, resolveLink);
+      out = convertWikilinks(out, resolveLink, resolveAsset);
       out = convertTags(out);
       return out;
     })
@@ -287,7 +290,10 @@ function balanceTags(line) {
 
 const WIKILINK_RE = /(!?)\[\[([^\]]+?)\]\]/g;
 
-function convertWikilinks(line, resolveLink) {
+/** File extensions treated as embeddable media (Obsidian `![[…png]]`). */
+const MEDIA_RE = /\.(png|jpe?g|gif|webp|svg|ico|avif|bmp|mp4|webm|ogg|mp3|wav)$/i;
+
+function convertWikilinks(line, resolveLink, resolveAsset) {
   return line.replace(WIKILINK_RE, (match, bang, inner) => {
     // [[target\|alias]] — the escaped pipe form used in a few notes
     let raw = inner;
@@ -309,6 +315,17 @@ function convertWikilinks(line, resolveLink) {
       const text = alias || fragment || '';
       return `[${escapeLinkText(text)}](#${slug})`;
     }
+
+    // Obsidian embed: ![[image.png]] / ![[../Attachments/diagram.png]]
+    // → markdown image so VitePress renders <img> instead of a dead link.
+    if (bang && MEDIA_RE.test(target)) {
+      const url = resolveAsset ? resolveAsset(target) : null;
+      if (url) {
+        const alt = alias || target.split('/').pop() || '';
+        return `![${escapeLinkText(alt.replace(MEDIA_RE, ''))}](${url})`;
+      }
+    }
+
     const url = resolveLink ? resolveLink(target, fragment) : null;
     const text = alias || (fragment ? `${target} › ${fragment}` : target);
     if (!url) {

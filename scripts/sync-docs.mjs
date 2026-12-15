@@ -239,8 +239,14 @@ function cleanGeneratedTree(lang) {
 
 function generateLanguage(lang, list, topics, translationMap) {
   const resolver = buildResolver(lang, list);
-  const stats = { links: 0, unresolved: [] };
+  const stats = { links: 0, assets: 0, unresolved: [] };
   const isRtl = lang === 'fa';
+
+  // Vault-relative paths of the assets that get copied into docs/<lang>/.
+  const vaultAssets = listVaultAssets();
+  const assetSet = new Set(
+    vaultAssets.map((abs) => path.relative(ROOT_SRC(), abs).split(path.sep).join('/'))
+  );
 
   for (const { note, content } of list) {
     const outFile = path.join(DOCS, lang, ...note.urlFile.split('/')) + '.md';
@@ -256,7 +262,22 @@ function generateLanguage(lang, list, topics, translationMap) {
       return resolver.relativeUrl(note, hit);
     };
 
-    const body = transformObsidian(content.body, resolveLink);
+    // Embedded media (`![[../Attachments/x.png]]`): assets are copied to
+    // docs/<lang>/<vault-relative path>, so the page links to them relative
+    // to its own folder.
+    const resolveAsset = (target) => {
+      const clean = target.replace(/^\/+/, '');
+      const assetRel = clean.includes('/')
+        ? clean.replace(/^(\.\.\/)+/, '') // ../Attachments/x.png → Attachments/x.png
+        : null;
+      if (!assetRel || !assetSet.has(assetRel)) return null;
+      const fromDir = path.posix.dirname(note.urlFile);
+      const rel = path.posix.relative(fromDir, assetRel);
+      stats.assets++;
+      return rel.startsWith('.') ? rel : './' + rel;
+    };
+
+    const body = transformObsidian(content.body, resolveLink, resolveAsset);
 
     // Frontmatter: translated values (title etc.) + generated i18n markers.
     const fm = {
@@ -279,7 +300,7 @@ function generateLanguage(lang, list, topics, translationMap) {
   }
 
   // Copy topic assets (images/video) next to the generated pages.
-  for (const abs of listVaultAssets()) {
+  for (const abs of vaultAssets) {
     const rel = path.relative(ROOT_SRC(), abs).split(path.sep).join('/');
     const seg = rel.split('/');
     const dest = path.join(DOCS, lang, ...seg);
@@ -506,6 +527,7 @@ function generate() {
       topics: topics.length,
       notes: byLang[lang].length,
       links: stats.links,
+      assets: stats.assets,
       unresolved: stats.unresolved,
     };
     data.topics[lang] = topics;
