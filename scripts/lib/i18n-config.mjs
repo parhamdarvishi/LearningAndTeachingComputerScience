@@ -29,6 +29,17 @@ export const SITE = {
   repoEdit: 'https://github.com/parhamdarvishi/LearningAndTeachingComputerScience/edit/main/docs/:path',
 };
 
+/**
+ * Public base path — the repository is a *project* GitHub Pages site, so it is
+ * served from /LearningAndTeachingComputerScience/. Mirrors `base` in
+ * docs/.vitepress/config.mts (derived there from SITE_HOST). Root-hosted
+ * deploys (Vercel, Netlify) set `BASE_PATH=/`.
+ */
+const DEFAULT_BASE_PATH = `/${new URL(SITE.hostname).pathname.split('/').filter(Boolean)[0]}/`;
+export const BASE_PATH = process.env.BASE_PATH
+  ? process.env.BASE_PATH.replace(/\/?$/, '/')
+  : DEFAULT_BASE_PATH;
+
 /** The two site languages. `code` is the URL / content folder, `htmlLang` for <html lang>. */
 export const LANGS = [
   {

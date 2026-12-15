@@ -6,9 +6,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BASE_PATH } from './lib/i18n-config.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'docs', '.vitepress', 'dist');
+
+// Site URLs carry the public base path (project GitHub Pages site), e.g.
+// /LearningAndTeachingComputerScience/en/linux/…  — build assertions from it.
+const based = (p) => BASE_PATH + p.replace(/^\//, '');
 
 let failures = 0;
 const ok = (cond, msg) => {
@@ -40,12 +45,12 @@ const sw = [...fa.matchAll(/lp-lang-switch__item[^"]*"[^>]*href="([^"]+)"/g)].ma
 // the switcher highlights EN and the FA link goes to the language home
 // because no real Persian translation exists yet.
 ok(fa.includes('aria-current="true"') && /aria-current="true"[^>]*>EN</.test(fa), 'fa fallback page highlights EN (content language)');
-ok(sw.includes('/fa/'), `fa fallback page: FA link → language home (${sw.join(', ')})`);
+ok(sw.includes(based('/fa/')), `fa fallback page: FA link → language home (${sw.join(', ')})`);
 
 // 4. Persian native page whose English side is a fallback: switching to EN goes home
 const faNative = read(path.join('fa', 'linux', 'file-system.html'));
 ok(faNative.includes('lp-lang-switch__item'), 'fa native page has switcher');
-ok(faNative.includes('/fa/linux/file-system.html'), 'fa native page canonical path');
+ok(faNative.includes(based('/fa/linux/file-system.html')), 'fa native page canonical path');
 
 // 5. Home pages
 const faHome = read(path.join('fa', 'index.html'));
@@ -71,19 +76,19 @@ const switcherLinks = (html) =>
   [...html.matchAll(/lp-lang-switch__item[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
 ok(!enFallback.includes('lp-translation-note'), 'en native page: no translation notice');
 ok(faFallback.includes('lp-translation-note'), 'fa fallback page: translation notice shown');
-ok(switcherLinks(enFallback).some((u) => u === '/en/linux/01-hostname-and-static-vs-dynamic-ip.html'), 'en page switcher returns to itself for EN');
-ok(switcherLinks(faFallback).some((u) => u === '/fa/linux/01-hostname-and-static-vs-dynamic-ip.html'), 'fa page switcher links to FA page');
+ok(switcherLinks(enFallback).some((u) => u === based('/en/linux/01-hostname-and-static-vs-dynamic-ip.html')), 'en page switcher returns to itself for EN');
+ok(switcherLinks(faFallback).some((u) => u === based('/fa/linux/01-hostname-and-static-vs-dynamic-ip.html')), 'fa page switcher links to FA page');
 
 // 9. Persian-native note: English side is a fallback → switcher highlights FA,
 //    and the EN link goes to the language home (no real English translation).
 const enOfFaNative = read(path.join('en', 'linux', 'file-system.html'));
 ok(enOfFaNative.includes('lp-translation-note'), 'en fallback page (fa-native note): notice shown');
 ok(
-  switcherLinks(enOfFaNative).includes('/en/'),
+  switcherLinks(enOfFaNative).includes(based('/en/')),
   `en fallback page switcher → en home (${switcherLinks(enOfFaNative).join(', ')})`
 );
 ok(
-  switcherLinks(enOfFaNative).includes('/en/linux/file-system.html'),
+  switcherLinks(enOfFaNative).includes(based('/en/linux/file-system.html')),
   'en fallback page: FA content link points to the same page'
 );
 // The switcher highlights the language the content is actually written in.
@@ -100,10 +105,18 @@ ok(faTranslated.includes('دستورهای watch و wc'), 'fa translated page: t
 ok(!faTranslated.includes('lp-translation-note'), 'fa translated page: no notice');
 const enOfTranslated = read(path.join('en', 'linux', '03-watch-and-wc.html'));
 ok(
-  switcherLinks(enOfTranslated).includes('/fa/linux/03-watch-and-wc.html'),
+  switcherLinks(enOfTranslated).includes(based('/fa/linux/03-watch-and-wc.html')),
   `en page switcher → translated fa page (${switcherLinks(enOfTranslated).join(', ')})`
 );
-ok(switcherLinks(faTranslated).includes('/en/linux/03-watch-and-wc.html'), 'fa translated page → en page');
+ok(switcherLinks(faTranslated).includes(based('/en/linux/03-watch-and-wc.html')), 'fa translated page → en page');
+
+// 11. Asset URLs must be prefixed with the public base path — a missing `base`
+//     in config.mts 404s every stylesheet/script on a project Pages site.
+const rootAssetUrls = [...en.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)]
+  .map((m) => m[1])
+  .filter((u) => !u.startsWith(BASE_PATH));
+ok(rootAssetUrls.length === 0, `all root-absolute URLs carry the base path (${BASE_PATH})`);
+for (const u of rootAssetUrls.slice(0, 5)) console.log(`   leaked: ${u}`);
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import topicsData from '../../generated/topics.json'
 
 interface TopicNote {
@@ -57,12 +57,12 @@ function shortTitle(title: string) {
 /** Map a wikilink file name from the index to the generated page URL. */
 function topicNoteUrl(topic: Topic, fileBase: string): string {
   const hit = topic.notes.find((n) => n.fileBase.toLowerCase() === fileBase.toLowerCase())
-  if (hit) return hit.url
+  if (hit) return withBase(hit.url)
   const slug = fileBase
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-  return `${topic.url}${slug}.html`
+  return withBase(`${topic.url}${slug}.html`)
 }
 
 function noteLabel(topic: Topic, fileBase: string): string {
@@ -101,7 +101,7 @@ const text = computed(() =>
           <h2 class="vp-topic-tabs__title">{{ active.title }}</h2>
           <p v-if="active.summary" class="vp-topic-tabs__summary">{{ active.summary }}</p>
         </div>
-        <a class="vp-topic-tabs__open" :href="active.url">
+        <a class="vp-topic-tabs__open" :href="withBase(active.url)">
           {{ text.open }}
         </a>
       </header>
@@ -137,7 +137,7 @@ const text = computed(() =>
             v-for="n in chapters"
             :key="n.url"
             class="vp-topic-tabs__card"
-            :href="n.url"
+            :href="withBase(n.url)"
           >
             {{ n.chapter !== null ? `${String(n.chapter).padStart(2, '0')} · ` : '' }}{{ n.title }}
           </a>

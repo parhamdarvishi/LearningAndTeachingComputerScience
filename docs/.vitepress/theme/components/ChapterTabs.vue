@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import topicsData from '../../generated/topics.json'
 
 interface Note {
@@ -61,7 +61,7 @@ const homeTitle = computed(() => (isFa.value ? `فهرست ${topic.value?.title 
     class="vp-chapter-tabs"
     :aria-label="ariaLabel"
   >
-    <a class="vp-chapter-tabs__home" :href="topic.indexFile" :title="homeTitle">
+    <a class="vp-chapter-tabs__home" :href="withBase(topic.indexFile)" :title="homeTitle">
       {{ topic.title }}
     </a>
     <span class="vp-chapter-tabs__sep" aria-hidden="true">/</span>
@@ -71,7 +71,7 @@ const homeTitle = computed(() => (isFa.value ? `فهرست ${topic.value?.title 
         :key="n.url"
         class="vp-chapter-tabs__tab"
         :class="{ 'is-active': isCurrent(n) }"
-        :href="n.url"
+        :href="withBase(n.url)"
         :aria-current="isCurrent(n) ? 'page' : undefined"
         :title="n.title"
       >

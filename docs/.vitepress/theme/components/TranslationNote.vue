@@ -8,7 +8,7 @@
  * translation is complete and in sync.
  */
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import translationsData from '../../generated/translations.json'
 
 interface TranslationEntry {
@@ -36,9 +36,9 @@ const otherUrl = computed(() => {
   const suffix = '/' + localPath.value
   for (const e of Object.values(translations)) {
     const hit = e[lang.value]
-    if (hit && hit.url.endsWith(suffix) && e[other.value] && !e[other.value].fallback) return e[other.value].url
+    if (hit && hit.url.endsWith(suffix) && e[other.value] && !e[other.value].fallback) return withBase(e[other.value].url)
   }
-  return `/${other.value}/`
+  return withBase(`/${other.value}/`)
 })
 
 const otherLabel = computed(() => (other.value === 'fa' ? 'مشاهده به فارسی' : 'Read in English'))

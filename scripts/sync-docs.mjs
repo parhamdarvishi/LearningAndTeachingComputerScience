@@ -28,7 +28,7 @@ import { stringifyFrontmatter } from './lib/frontmatter.mjs';
 import { transformObsidian } from './lib/obsidian-to-vitepress.mjs';
 import { slugifyPath, mdText } from './lib/slugs.mjs';
 import {
-  DOCS, GENERATED, LANG_CODES, LEGACY_TOPIC_REDIRECTS,
+  DOCS, GENERATED, LANG_CODES, LEGACY_TOPIC_REDIRECTS, BASE_PATH,
 } from './lib/i18n-config.mjs';
 import {
   collectNotes, resolveContent, readManifest, translationState, listVaultAssets,
@@ -436,6 +436,8 @@ ${t.notes
  */
 function generateLegacyRedirects(enTopics) {
   const legacySlugs = new Set(LEGACY_TOPIC_REDIRECTS);
+  // The JS redirect needs the public base path manually (VitePress only
+  // rewrites markdown links, not string literals inside <script setup>).
   const redirectPage = (newUrl, label) => `---
 title: Redirect
 sidebar: false
@@ -445,7 +447,7 @@ outline: false
 <!-- legacy URL redirect (pre-i18n) -->
 <script setup>
 import { onMounted } from 'vue'
-onMounted(() => { window.location.replace(${JSON.stringify(newUrl)}) })
+onMounted(() => { window.location.replace(${JSON.stringify(BASE_PATH + newUrl.slice(1))}) })
 </script>
 
 This page moved to [${mdText(label)}](${newUrl}).
@@ -566,7 +568,7 @@ title: Learning & Teaching
 import { onMounted } from 'vue'
 onMounted(() => {
   const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('vp-lang') : null
-  window.location.replace(saved === 'fa' ? '/fa/' : '/en/')
+  window.location.replace(saved === 'fa' ? '${BASE_PATH}fa/' : '${BASE_PATH}en/')
 })
 </script>
 

@@ -4,7 +4,7 @@
  * (topics.json), never hardcoded per lesson.
  */
 import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 import topicsData from '../../generated/topics.json'
 
 interface TopicNote {
@@ -46,14 +46,14 @@ const topicsText = computed(() => (isFa.value ? 'موضوع‌ها' : 'Topics'))
 
 <template>
   <nav v-if="!isHome" class="lp-breadcrumbs" :aria-label="isFa ? 'مسیر صفحه' : 'Breadcrumb'">
-    <a :href="`/${lang}/`">{{ homeText }}</a>
+    <a :href="withBase(`/${lang}/`)">{{ homeText }}</a>
     <span class="lp-breadcrumbs__sep" aria-hidden="true">/</span>
     <template v-if="isTopicsPage">
       <span aria-current="page">{{ topicsText }}</span>
     </template>
     <template v-else-if="topic">
       <span class="lp-breadcrumbs__sep" aria-hidden="true">/</span>
-      <a v-if="!isTopicIndex" :href="topic.url">{{ topic.title }}</a>
+      <a v-if="!isTopicIndex" :href="withBase(topic.url)">{{ topic.title }}</a>
       <span v-else aria-current="page">{{ topic.title }}</span>
       <template v-if="note">
         <span class="lp-breadcrumbs__sep" aria-hidden="true">/</span>
@@ -64,7 +64,7 @@ const topicsText = computed(() => (isFa.value ? 'موضوع‌ها' : 'Topics'))
     </template>
     <template v-else>
       <span class="lp-breadcrumbs__sep" aria-hidden="true">/</span>
-      <a :href="`/${lang}/topics`">{{ topicsText }}</a>
+      <a :href="withBase(`/${lang}/topics`)">{{ topicsText }}</a>
     </template>
   </nav>
 </template>

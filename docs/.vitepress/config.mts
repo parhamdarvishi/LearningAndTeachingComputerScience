@@ -22,6 +22,25 @@ const siteData = readGenerated('site-data.json')
 const SITE_HOST = 'https://parhamdarvishi.github.io/LearningAndTeachingComputerScience'
 const GITHUB = 'https://github.com/parhamdarvishi/LearningAndTeachingComputerScience'
 
+/**
+ * Public base path.
+ *
+ * GitHub Pages serves this repo as a *project* site at
+ * /LearningAndTeachingComputerScience/, so every asset URL and internal link
+ * must be prefixed with it — otherwise the stylesheets/scripts 404 and the page
+ * renders blank. Derived from SITE_HOST so the two can't drift apart.
+ *
+ * Hosts that serve the site from the domain root (Vercel, Netlify) set
+ * `BASE_PATH=/` in their build environment.
+ */
+const DEFAULT_BASE = new URL(SITE_HOST).pathname.replace(/\/?$/, '/') // '/LearningAndTeachingComputerScience/'
+const base = (() => {
+  const env = process.env.BASE_PATH
+  if (!env) return DEFAULT_BASE
+  return env.replace(/\/?$/, '/')
+})()
+export const BASE = base
+
 /** Per-language UI strings (must stay in sync with LANG_TEXT in sync-docs.mjs). */
 const STRINGS: Record<string, any> = {
   en: {
@@ -181,6 +200,7 @@ function headForPage(page: string) {
 }
 
 export default defineConfig({
+  base,
   lang: 'en-US',
   title: 'Learning & Teaching',
   titleTemplate: ':title · Learning & Teaching',
@@ -196,7 +216,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#3c8772' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { name: 'og:site_name', content: 'Learning & Teaching' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }],
     // Persian typography — Vazirmatn (loaded only for the fa locale pages via i18n.css)
     ['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }],
   ],

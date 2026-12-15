@@ -9,7 +9,7 @@
  * to the target language's home page instead of a page in the wrong language.
  */
 import { computed } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { useData, useRoute, withBase } from 'vitepress'
 import translationsData from '../../generated/translations.json'
 
 interface TranslationEntry {
@@ -64,22 +64,23 @@ const contentLang = computed(() => (isFallback.value ? other.value : current.val
  *  - home/topics/topic index pages keep their section
  */
 function targetFor(code: string): string {
+  // `route.path` is the full location pathname — it already carries the base.
   if (code === contentLang.value) return route.path
 
   const e = entry.value
-  if (e && e[code] && !e[code].fallback) return e[code].url
+  if (e && e[code] && !e[code].fallback) return withBase(e[code].url)
   // No real translation in the target language → language home.
-  if (isFallback.value) return `/${code}/`
+  if (isFallback.value) return withBase(`/${code}/`)
 
-  if (localPath.value === 'index.html') return `/${code}/`
-  if (localPath.value === 'topics.html') return `/${code}/topics`
+  if (localPath.value === 'index.html') return withBase(`/${code}/`)
+  if (localPath.value === 'topics.html') return withBase(`/${code}/topics`)
 
   const section = localPath.value.split('/')[0]
   if (section) {
     const sectionExists = Object.values(translations).some((t) => t[code] && t[code].url.startsWith(`/${code}/${section}/`))
-    if (sectionExists) return `/${code}/${section}/`
+    if (sectionExists) return withBase(`/${code}/${section}/`)
   }
-  return `/${code}/`
+  return withBase(`/${code}/`)
 }
 
 function switchTo(code: string) {

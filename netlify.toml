@@ -5,6 +5,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Netlify serves the site from the domain root, not from a project subpath.
+  BASE_PATH = "/"
 
 # Cache dependencies between builds
 [[headers]]
