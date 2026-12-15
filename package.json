@@ -1,0 +1,48 @@
+{
+  "name": "learningandteaching",
+  "version": "1.0.0",
+  "description": "Bilingual (English/Persian) AI-powered educational documentation site generated from an Obsidian vault.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:dev": "node scripts/sync-docs.mjs && vitepress dev docs",
+    "docs:build": "node scripts/sync-docs.mjs && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:verify": "node scripts/verify-build.mjs",
+    "translate:status": "node scripts/translate.mjs status",
+    "translate:list": "node scripts/translate.mjs list",
+    "translate:plan": "node scripts/translate.mjs plan",
+    "translate:run": "node scripts/translate.mjs run",
+    "translate:review": "node scripts/translate.mjs review",
+    "translate:approve": "node scripts/translate.mjs approve",
+    "translate:reject": "node scripts/translate.mjs reject",
+    "test": "node --test scripts/lib/translator.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parhamdarvishi/LearningAndTeachingComputerScience.git"
+  },
+  "keywords": [
+    "vitepress",
+    "documentation",
+    "bilingual",
+    "persian",
+    "rtl",
+    "translation"
+  ],
+  "author": "Parham Darvishi",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/parhamdarvishi/LearningAndTeachingComputerScience/issues"
+  },
+  "homepage": "https://github.com/parhamdarvishi/LearningAndTeachingComputerScience#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@mdit/plugin-katex": "^1.2.1",
+    "markdown-it-container": "^4.0.0",
+    "vitepress": "^1.6.4"
+  }
+}

@@ -8,35 +8,34 @@
         "type": "tabs",
         "children": [
           {
-            "id": "68a7f77f9bacf526",
+            "id": "42d51a9ee496924b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dependancy Injection/06 - Framework Services and Application Services.md",
-                "mode": "preview",
-                "source": false
+                "file": "Untitled.md",
+                "mode": "source",
+                "source": true
               },
               "icon": "lucide-file",
-              "title": "06 - Framework Services and Application Services"
+              "title": "Untitled"
             }
           },
           {
-            "id": "99ff80ed55fba5fe",
+            "id": "3268ee71e1cfb638",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dependancy Injection/01 - Dependency Injection Principles.md",
+                "file": "Welcome.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01 - Dependency Injection Principles"
+              "title": "Welcome"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -203,44 +202,48 @@
       "bases:Create new base": false
     }
   },
-  "active": "b0829da6c1e6d590",
+  "active": "42d51a9ee496924b",
   "lastOpenFiles": [
-    "12_Fullstack_DotNet10_Nextjs_Syllabus.txt",
-    "Dependancy Injection/00 - Index.md",
-    "CSharp/00 - Index.md",
-    "Linux/24 - Users and Groups in Linux.md",
-    "Linux/25 - Linux Permissions - chmod, chown, stat and Special Bits.md",
-    "Linux/26 - Cheat Sheet and Gotchas.md",
-    "Linux/_lint.py",
-    "Untitled.md",
-    "Linux/23 - apt - Advanced Package Tool and Disk Hygiene.md",
-    "Linux/22 - dpkg - The Low-level Package Manager.md",
-    "Linux/21 - wget - Downloading Files.md",
-    "Linux/20 - Compression vs Archiving - gzip, bzip2, xz, zip, 7z, tar.md",
-    "Linux/19 - vi and vim.md",
-    "Linux/18 - grep and Regular Expressions.md",
-    "Linux/17 - dos2unix - CRLF, BOM and Line Endings.md",
-    "Linux/16 - sed - Stream Editing and Streams.md",
-    "Linux/15 - tr - Translating and Deleting Characters.md",
-    "Linux/14 - find - Searching and Acting on Files.md",
-    "Linux/13 - less, head and tail.md",
-    "Linux/12 - Verbose Mode - -v Everywhere, watch and pv.md",
-    "Linux/11 - Input Output Streams and Redirection.md",
-    "Linux/10 - SSHTunnel and Sanctioned Software.md",
-    "Linux/09 - Who Cannot Log In on Linux.md",
-    "Linux/08 - Package Tree - dpkg -L, apt-file, tree, pstree.md",
-    "Linux/07 - Recursive Copy and Verify - cp -r, diff -r, rsync.md",
-    "Linux/06 - rm, -i and -f - How Never to Delete by Accident.md",
-    "Linux/05 - cp, mv, rm - Moving Around Safely.md",
-    "Linux/_css/linux-notes.css",
-    "Linux/_css",
-    "sedsw5LbT",
-    "sedyWLES2",
-    "sedP5uEFi",
-    "sed5BnVRk",
-    "CSharp/سرفصل دوره سی‌شارپ.txt",
-    "Forward Deployed Engineer",
-    "OS",
+    "node_modules/@mdit/plugin-katex/package.json",
+    "node_modules/@mdit/plugin-tex/package.json",
+    "node_modules/@mdit/helper/package.json",
+    "build.log",
+    "scripts/math-smoke.mjs",
+    "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2",
+    "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff",
+    "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.ttf",
+    "node_modules/katex/dist/fonts/KaTeX_Size4-Regular.woff2",
+    "node_modules/katex/dist/fonts/KaTeX_Size4-Regular.woff",
+    "node_modules/katex/dist/fonts/KaTeX_Size4-Regular.ttf",
+    "node_modules/katex/src/metrics/README.md",
+    "node_modules/katex/contrib/mhchem/README.md",
+    "node_modules/katex/contrib/mathtex-script-type/README.md",
+    "node_modules/katex/contrib/copy-tex/README.md",
+    "node_modules/katex/contrib/auto-render/README.md",
+    "node_modules/katex/dist/README.md",
+    "node_modules/katex/README.md",
+    "node_modules/commander/Readme.md",
+    "docs/ado-net/03-database-normalization.md",
+    "docs/ado-net/02-connected-and-disconnected-data-access.md",
+    "docs/ado-net/01-what-is-ado-net.md",
+    "translations/content/fa/linux/03-watch-and-wc.md",
+    "CONTENT.md",
+    "README.md",
+    "docs/public/logo.svg",
+    "docs/golang/03-installing-go-and-project-setup.md",
+    "docs/golang/02-why-learn-go.md",
+    "docs/golang/01-what-is-go.md",
+    "docs/dotnetnet-aspire/15-service-discovery-before.md",
+    "docs/dotnetnet-aspire/14-visual-studio-tooling-for-net-aspire.md",
+    "docs/dotnetnet-aspire/13-orchestration-with-net-aspire.md",
+    "docs/dotnetnet-aspire/12-orchestration-before.md",
+    "docs/dotnetnet-aspire/11-integrating-the-developer-dashboard.md",
+    "docs/dotnetnet-aspire/10-developer-dashboard.md",
+    "docs/dotnetnet-aspire/09-health-checks.md",
+    "docs/dotnetnet-aspire/08-resiliency.md",
+    "docs/fa/docs/en/REST API with ASP.NET Core/Images/ApiTypes.png",
+    "docs/fa/REST API with ASP.NET Core/Images/ApiTypes.png",
+    "docs/en/REST API with ASP.NET Core/Images/ApiTypes.png",
     "REST API with ASP.NET Core/Images/ApiTypes.png"
   ]
 }
