@@ -32,6 +32,25 @@
                 "source": false
               },
               "icon": "lucide-file",
+              "title": "C4 Model"
+            }
+          },
+          {
+            "id": "e0d3920fb4837489",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "C4 Model/12 - Practical C4 Modeling with Structurizr.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "12 - Practical C4 Modeling with Structurizr"
+            }
+          }
+        ],
+        "currentTab": 2
               "title": "Welcome"
             }
           }
@@ -202,48 +221,46 @@
       "bases:Create new base": false
     }
   },
-  "active": "42d51a9ee496924b",
+  "active": "e0d3920fb4837489",
   "lastOpenFiles": [
-    "docs/ado-net/style-snippet.md",
-    "docs/ado-net/11-sql-injection.md",
-    "docs/ado-net/index.md",
-    "docs/ado-net/10-sql-query-execution-order.md",
-    "docs/ado-net/ado-net.md",
-    "docs/ado-net/09-delete.md",
-    "docs/ado-net/08-insert-and-update.md",
-    "docs/ado-net/07-create-table.md",
-    "docs/ado-net/06-create-database.md",
-    "docs/ado-net/05-sql-server-and-csharp-data-types.md",
-    "docs/ado-net/04-mapping-a-class-to-a-table.md",
-    "docs/ado-net/03-database-normalization.md",
-    "docs/ado-net/02-connected-and-disconnected-data-access.md",
-    "docs/ado-net/01-what-is-ado-net.md",
-    "docs/ado-net",
-    "docs/asp-net-core-grpc/03-http-1-1-vs-http-2.md",
-    "docs/asp-net-core-grpc/02-what-is-grpc.md",
-    "docs/asp-net-core-grpc/01-what-is-rpc.md",
-    "docs/architecture/index.md",
-    "docs/architecture/architecture.md",
-    "docs/architecture/34-style-snippet.md",
-    "docs/architecture/33-resilience-service-discovery-and-scaling.md",
-    "docs/architecture/32-orchestration-vs-choreography.md",
-    "docs/architecture/31-microservice-design-concerns.md",
-    "docs/architecture/30-good-decision-attributes.md",
-    "docs/architecture/29-up-and-running-steps.md",
-    "docs/architecture/28-microservices.md",
-    "docs/architecture",
-    "node_modules/hookable/dist/index.mjs",
-    "node_modules/birpc/package.json",
-    "node_modules/@vue/devtools-shared/package.json",
-    "node_modules/@vue/devtools-kit/package.json",
-    "node_modules/@vue/devtools-api/package.json",
-    "yaml-check.mjs",
-    "render-debug16.mjs",
-    "render-debug15.mjs",
-    "docs/public/logo.svg",
-    "docs/fa/docs/en/REST API with ASP.NET Core/Images/ApiTypes.png",
-    "docs/fa/REST API with ASP.NET Core/Images/ApiTypes.png",
-    "docs/en/REST API with ASP.NET Core/Images/ApiTypes.png",
+    "Attachments/BackendComponents-dark.png",
+    "Attachments/Containers-dark.png",
+    "Attachments/SystemContext-dark.png",
+    "Attachments",
+    "C4 Model/10 - Container, Component and Code Diagrams.md",
+    "C4 Model/12 - Practical C4 Modeling with Structurizr.md",
+    "C4 Model/C4 Model.md",
+    "C4 Model/11 - Style Snippet.md",
+    "C4 Model/09 - System Context Diagram.md",
+    "C4 Model/08 - Code.md",
+    "C4 Model/07 - Component vs Code.md",
+    "C4 Model/06 - Component.md",
+    "C4 Model/05 - Container - Questions and Answers.md",
+    "C4 Model/04 - Container Types.md",
+    "C4 Model/03 - Container.md",
+    "C4 Model/02 - Abstraction.md",
+    "C4 Model/01 - What is the C4 Model.md",
+    "C4 Model/00 - Index.md",
+    "C4 Model.zip",
+    "Architecture/03 - Architectural Thinking.md",
+    "Untitled.md",
+    "Welcome.md",
+    "CSharp/12 - Class Members and Properties.md",
+    "CSharp/09 - Encapsulation.md",
+    "CSharp/07 - OOP Four Pillars.md",
+    "CSharp/04 - How to Develop OOP Applications.md",
+    "CSharp/03 - Software Design Principles.md",
+    "CSharp/02 - Programming Paradigms.md",
+    "CSharp/01 - Windows Applications.md",
+    "CSharp/10 - Composition and Aggregation.md",
+    "CSharp/سرفصل دوره سی‌شارپ.txt",
+    "Forward Deployed Engineer",
+    "OS",
+    "RabbitMq/_check_tmp.py",
+    "RabbitMq/_css/rabbitmq-notes.css",
+    "RabbitMq/_css",
+    "RabbitMq",
+    "C4 Model",
     "REST API with ASP.NET Core/Images/ApiTypes.png"
   ]
 }
