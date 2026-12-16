@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Untitled.md",
-                "mode": "source",
+                "file": "Regex/06 - Cheat Sheet and Gotchas.md",
+                "mode": "preview",
                 "source": true
               },
               "icon": "lucide-file",
-              "title": "Untitled"
+              "title": "06 - Cheat Sheet and Gotchas"
             }
           },
           {
@@ -204,6 +204,10 @@
   },
   "active": "42d51a9ee496924b",
   "lastOpenFiles": [
+    "Regex/05 - Regex101 - The Online Debugger.md",
+    "Regex/04 - Regex in Go - regexp Package.md",
+    "Regex/00 - Index.md",
+    "Untitled.md",
     "docs/fa/c4-model/12-practical-c4-modeling-with-structurizr.md",
     "docs/fa/Attachments/SystemContext-dark.png",
     "docs/fa/Attachments/Containers-dark.png",
@@ -235,10 +239,6 @@
     "docs/fa/modular-monolith/11-testing-a-modular-monolith.md",
     "docs/fa/modular-monolith/10-registering-modules-in-asp-net-core.md",
     "docs/fa/modular-monolith/09-data-ownership-and-ef-core.md",
-    "docs/fa/modular-monolith/08-communication-between-modules.md",
-    "docs/fa/modular-monolith/07-encapsulation-and-dependencies.md",
-    "docs/fa/modular-monolith/06-organizing-modules-in-net.md",
-    "docs/fa/modular-monolith/05-ddd-and-bounded-contexts.md",
     "docs/fa/modular-monolith",
     "node_modules/hast-util-to-html/lib/index.d.ts",
     "node_modules/vite/types/metadata.d.ts",
