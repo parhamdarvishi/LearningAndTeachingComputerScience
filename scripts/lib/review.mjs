@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import {
   collectNotes, readManifest, writeManifest, getEntry, entryId, translationState,
-  translationPath, sourceHashOf, loadOverlay, parseTranslation,
+  translationPath, sourceHashOf, loadOverlay, parseTranslation, siblingTranslation,
 } from './content.mjs';
 import { TRANSLATION_STATUS, LANG_CODES } from './i18n-config.mjs';
 import { slugifyPath } from './slugs.mjs';
@@ -73,15 +73,46 @@ export function buildReport(notes = collectNotes(), manifest = readManifest()) {
   return { rows, counts };
 }
 
+/**
+ * Manifest entry for a translation, created on demand.
+ * A `<name>-<lang>.md` sibling is a translation the moment the file exists, so
+ * approving/rejecting it must not require a pre-existing manifest record.
+ */
+function entryFor(manifest, note, lang) {
+  const id = entryId(lang, note.translationKey);
+  /** @type {any} */
+  let entry = manifest.entries[id];
+  const sibling = siblingTranslation(note, lang);
+  if (!entry && (sibling || fs.existsSync(translationPath(lang, note)))) {
+    const now = new Date().toISOString();
+    entry = {
+      lang,
+      translationKey: note.translationKey,
+      sourceFile: note.rel,
+      sourceLang: note.sourceLang,
+      sourceHash: sourceHashOf(note),
+      file: sibling ? sibling.rel : translationPath(lang, note),
+      status: TRANSLATION_STATUS.NEEDS_REVIEW,
+      model: 'manual',
+      units: null,
+      structuralProblems: [],
+      createdAt: now,
+      updatedAt: now,
+      reviewedAt: null,
+    };
+    manifest.entries[id] = entry;
+  }
+  return entry;
+}
+
 /** Approve a translation (manual review done). */
 export function approveTranslation(key, lang = 'fa') {
   const notes = collectNotes();
   const note = notes.find((n) => n.translationKey === key);
   if (!note) return { ok: false, reason: `unknown translationKey "${key}"` };
   const manifest = readManifest();
-  const id = entryId(lang, note.translationKey);
-  const entry = manifest.entries[id];
-  if (!entry) return { ok: false, reason: `no translation entry for ${id}` };
+  const entry = entryFor(manifest, note, lang);
+  if (!entry) return { ok: false, reason: `no translation entry for ${entryId(lang, note.translationKey)}` };
   entry.status = TRANSLATION_STATUS.APPROVED;
   entry.reviewedAt = new Date().toISOString();
   entry.sourceHash = sourceHashOf(note);
@@ -95,9 +126,8 @@ export function rejectTranslation(key, lang = 'fa') {
   const note = notes.find((n) => n.translationKey === key);
   if (!note) return { ok: false, reason: `unknown translationKey "${key}"` };
   const manifest = readManifest();
-  const id = entryId(lang, note.translationKey);
-  const entry = manifest.entries[id];
-  if (!entry) return { ok: false, reason: `no translation entry for ${id}` };
+  const entry = entryFor(manifest, note, lang);
+  if (!entry) return { ok: false, reason: `no translation entry for ${entryId(lang, note.translationKey)}` };
   entry.status = TRANSLATION_STATUS.REJECTED;
   entry.reviewedAt = new Date().toISOString();
   writeManifest(manifest);
@@ -116,7 +146,7 @@ export function markOutdated() {
     for (const lang of targetLangsFor(note)) {
       const entry = getEntry(manifest, lang, note);
       if (!entry) continue;
-      const file = translationPath(lang, note);
+      const file = siblingTranslation(note, lang)?.abs || translationPath(lang, note);
       if (!fs.existsSync(file)) continue;
       const hashNow = sourceHashOf(note);
       if (entry.sourceHash && entry.sourceHash !== hashNow && entry.status !== TRANSLATION_STATUS.OUTDATED) {
@@ -133,17 +163,21 @@ export function markOutdated() {
 
 /** Quick QA data for a single translation (used by `review show`). */
 export function reviewDiagnostics(note, lang) {
-  const overlay = loadOverlay(lang, note);
-  if (!overlay) return null;
-  const parsed = parseTranslation(overlay.raw);
+  const sibling = siblingTranslation(note, lang);
+  const overlay = sibling ? null : loadOverlay(lang, note);
+  const file = sibling ? sibling.abs : overlay ? overlay.file : null;
+  const raw = sibling ? sibling.raw : overlay ? overlay.raw : null;
+  if (!file) return null;
+  const parsed = parseTranslation(raw);
   return {
     sourceHash: sourceHashOf(note),
-    file: overlay.file,
-    title: parsed.data.title || null,
-    lines: overlay.body.split('\n').length,
-    hasFences: /^\s{0,3}(`{3,}|~{3,})/m.test(overlay.body),
-    persianLetters: (overlay.body.match(/[\u0600-\u06FF]/g) || []).length,
+    file,
+    title: parsed.data.title || sibling?.title || null,
+    lines: parsed.body.split('\n').length,
+    hasFences: /^\s{0,3}(`{3,}|~{3,})/m.test(parsed.body),
+    persianLetters: (parsed.body.match(/[\u0600-\u06FF]/g) || []).length,
     staleMarker: parsed.data.translationStatus === 'outdated',
+    via: sibling ? 'sibling file (-' + lang + '.md)' : 'overlay (translations/content)',
   };
 }
 

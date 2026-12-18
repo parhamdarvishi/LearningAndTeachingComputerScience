@@ -19,7 +19,7 @@ import {
   segmentDocument, reassemble, validateUnit, syntaxSignature,
 } from './translate-segmenter.mjs';
 import {
-  translationPath, readManifest, writeManifest, entryId, sourceHashOf,
+  translationSiblingPath, readManifest, writeManifest, entryId, sourceHashOf, relToRoot,
 } from './content.mjs';
 import { TRANSLATION_STATUS } from './i18n-config.mjs';
 
@@ -230,7 +230,9 @@ export function saveTranslation({ note, lang, markdown, meta = {}, force = false
   const manifest = readManifest();
   const id = entryId(lang, note.translationKey);
   const existing = manifest.entries[id];
-  const file = translationPath(lang, note);
+  // The translation is written next to its source, `<name>-<lang>.md`, so the
+  // vault is the single place where both languages of a note live.
+  const file = translationSiblingPath(lang, note);
   const fileExists = fs.existsSync(file);
 
   if (fileExists && existing && existing.status !== TRANSLATION_STATUS.NEEDS_REVIEW && !force) {
@@ -251,7 +253,7 @@ export function saveTranslation({ note, lang, markdown, meta = {}, force = false
     sourceLang: note.sourceLang,
     sourceHash: sourceHashOf(note),
     sourceModified: fs.statSync(note.abs).mtime.toISOString(),
-    file: path.relative(path.resolve(file, '..', '..', '..', '..'), file).split(path.sep).join('/'),
+    file: relToRoot(file),
     status: TRANSLATION_STATUS.NEEDS_REVIEW,
     model: meta.model || llmConfig().model,
     units: meta.units ?? null,

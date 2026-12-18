@@ -73,10 +73,10 @@ created: 2026-11-15
 > The full Redis track is in **[[00 - Index|Redis]]** — data types, persistence, clustering and locking patterns.
 
 > [!info] Next
-> The performance view of the same system → [[39 - Latency and Throughput]] and [[54 - Style Snippet]].
+> The lock that spans machines → [[55 - Distributed Lock]]; the performance view of the same system → [[39 - Latency and Throughput]].
 
 ---
 
-**Index:** [[00 - Index]] · **Prev:** [[52 - Concurrency - The Last Item Problem]] · **Next:** [[54 - Style Snippet]]
+**Index:** [[00 - Index]] · **Prev:** [[52 - Concurrency - The Last Item Problem]] · **Next:** [[55 - Distributed Lock]]
 
 #system-design/concurrency

@@ -9,7 +9,7 @@ created: 2026-11-15
 > [!abstract] System Design — from the syllabus to the interview
 > A complete, chapter-by-chapter reference of the **System Design** material: **foundations** (principles, styles, tiers, API styles), **protocols and HTTP**, the **building blocks** (databases, caching, load balancing, queues), **scale** (CAP, consensus, CDN, rate limiting), **operability and security**, **requirements** for two real scenarios, the **architecture foundations**, then the infrastructure vocabulary, **reliability and stability patterns**, **data** and finally **concurrency**.
 >
-> **52 notes + 1 appendix** · ordered exactly like the source material · every Persian passage rewritten in English.
+> **53 notes + 1 appendix** · ordered exactly like the source material · every Persian passage rewritten in English.
 
 ---
 
@@ -116,7 +116,7 @@ created: 2026-11-15
 | 41 | [[41 - RTO and RPO]] |
 | 42 | [[42 - Software Process and Deployment Strategy]] |
 
-## 🟥 11. Stability and Concurrency · `43 – 45`, `52 – 53`
+## 🟥 11. Stability and Concurrency · `43 – 45`, `52 – 55`
 
 | # | Note |
 | :-: | ---- |
@@ -125,6 +125,7 @@ created: 2026-11-15
 | 45 | [[45 - Reconciliation and the Reconciliation Loop]] |
 | 52 | [[52 - Concurrency - The Last Item Problem]] |
 | 53 | [[53 - Redis and the Single-Thread Question]] |
+| 55 | [[55 - Distributed Lock]] |
 
 ## 🟧 12. Data · `46 – 49`
 

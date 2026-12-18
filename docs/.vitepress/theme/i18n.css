@@ -204,6 +204,136 @@ html[dir='rtl'] .vp-chapter-tabs__list {
   direction: rtl;
 }
 
+/* ── RTL: sidebar (menu) on the right side ────────────────────────
+   VitePress's default theme positions the sidebar with physical values
+   (`left: 0`, `padding-left: …`), so `dir="rtl"` alone does not move it.
+   These rules mirror the sidebar, the content offset and the nav bar to
+   the right edge on Persian pages. They mirror VitePress's own breakpoints
+   (960px / 1440px) so the two stay in sync. */
+
+/* Sidebar panel: dock to the right edge (all screen sizes). On narrow
+   screens it is off-canvas and slides in from the right instead of the left. */
+html[dir='rtl'] .VPSidebar {
+  left: auto;
+  right: 0;
+  transform: translateX(100%);
+}
+
+html[dir='rtl'] .VPSidebar.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 960px) {
+  html[dir='rtl'] .VPSidebar {
+    transform: translateX(0);
+  }
+
+  html[dir='rtl'] .VPSidebar .curtain {
+    left: auto;
+    right: 0;
+  }
+
+  /* Page content leaves room for the sidebar on its right. */
+  html[dir='rtl'] .VPContent.has-sidebar {
+    padding-left: 0;
+    padding-right: var(--vp-sidebar-width);
+  }
+
+  /* The in-page "On this page" aside stays next to the right sidebar. */
+  html[dir='rtl'] .VPDoc .aside {
+    padding-left: 0;
+    padding-right: 32px;
+    order: 1;
+  }
+
+  html[dir='rtl'] .VPDoc .content {
+    order: 2;
+  }
+
+  /* Nav bar: title spans the (right-hand) sidebar column. */
+  html[dir='rtl'] .VPNavBar.has-sidebar .title {
+    left: auto;
+    right: 0;
+  }
+
+  html[dir='rtl'] .VPNavBar.has-sidebar .content {
+    padding-left: 32px;
+    padding-right: var(--vp-sidebar-width);
+  }
+
+  html[dir='rtl'] .VPNavBar.has-sidebar .divider {
+    padding-left: 0;
+    padding-right: var(--vp-sidebar-width);
+  }
+
+  /* Local nav (mobile / tablet "Menu" button): leave room on the right. */
+  html[dir='rtl'] .VPLocalNav.has-sidebar {
+    padding-left: 0;
+    padding-right: var(--vp-sidebar-width);
+  }
+}
+
+@media (min-width: 1440px) {
+  /* Wide screens: the centred layout leaves gutters on both sides. */
+  html[dir='rtl'] .VPSidebar {
+    padding-right: max(32px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2));
+    padding-left: 32px;
+  }
+
+  html[dir='rtl'] .VPContent.has-sidebar {
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2);
+  }
+
+  html[dir='rtl'] .VPNavBar.has-sidebar .title {
+    padding-right: max(32px, calc((100% - (var(--vp-layout-max-width) - 64px)) / 2));
+    padding-left: 32px;
+  }
+
+  html[dir='rtl'] .VPNavBar.has-sidebar .content {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2 + 32px);
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+  }
+
+  html[dir='rtl'] .VPNavBar.has-sidebar .divider {
+    padding-left: 0;
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+  }
+
+  html[dir='rtl'] .VPLocalNav.has-sidebar {
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width));
+  }
+}
+
+/* Sidebar tree: the nesting guide line and item padding follow RTL. */
+html[dir='rtl'] .VPSidebarItem.level-1 .items,
+html[dir='rtl'] .VPSidebarItem.level-2 .items,
+html[dir='rtl'] .VPSidebarItem.level-3 .items,
+html[dir='rtl'] .VPSidebarItem.level-4 .items,
+html[dir='rtl'] .VPSidebarItem.level-5 .items {
+  border-left: none;
+  border-right: 1px solid var(--vp-c-divider);
+  padding-left: 0;
+  padding-right: 16px;
+}
+
+html[dir='rtl'] .VPSidebarItem .indicator {
+  left: auto;
+  right: -17px;
+}
+
+html[dir='rtl'] .VPSidebarItem .caret {
+  margin-right: 0;
+  margin-left: -7px;
+}
+
+/* Docs footer prev/next: the "next" card sits on the left in RTL. */
+html[dir='rtl'] .pager-link.next {
+  margin-left: auto;
+  margin-right: 0;
+  text-align: left;
+}
+
 /* ── Active locale indicator in the nav ───────────────────────── */
 
 .VPNavBar .content-body {

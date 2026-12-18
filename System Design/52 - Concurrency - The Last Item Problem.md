@@ -71,7 +71,7 @@ inventory.qty = 1
 > A transfer touches **two** wallets — it needs an ordering (lock the lower id first) to avoid deadlocks, or a saga with compensation when it crosses services. See **[[00 - Index|Architecture]]** `32 – Orchestration vs Choreography`.
 
 > [!info] Next
-> Why Redis, a single-threaded server, handles all of this fast → [[53 - Redis and the Single-Thread Question]].
+> Why Redis, a single-threaded server, handles all of this fast → [[53 - Redis and the Single-Thread Question]]; the lock that spans machines → [[55 - Distributed Lock]].
 
 ---
 

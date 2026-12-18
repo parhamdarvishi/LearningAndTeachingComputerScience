@@ -110,7 +110,18 @@ ok(
 );
 ok(switcherLinks(faTranslated).includes(based('/en/linux/03-watch-and-wc.html')), 'fa translated page → en page');
 
-// 11. Asset URLs must be prefixed with the public base path — a missing `base`
+// 11. RTL: the menu (sidebar) is docked to the right edge. VitePress's default
+//     theme positions it with physical values (left: 0 / padding-left), so
+//     i18n.css must override them whenever <html dir="rtl"> is active.
+const cssFile = fs.readdirSync(path.join(dist, 'assets')).find((f) => /^style\..*\.css$/.test(f));
+const css = cssFile ? read(path.join('assets', cssFile)) : '';
+ok(!!cssFile, `style bundle found (${cssFile})`);
+ok(/html\[dir=rtl\] \.VPSidebar\{[^}]*right:0/.test(css), 'rtl: sidebar docked to the right edge');
+ok(/html\[dir=rtl\] \.VPSidebar\{[^}]*left:auto/.test(css), 'rtl: sidebar no longer pinned to the left');
+ok(/html\[dir=rtl\] \.VPContent\.has-sidebar\{[^}]*padding-right:var\(--vp-sidebar-width\)/.test(css), 'rtl: content leaves room on the right');
+ok(/html\[dir=rtl\] \.VPNavBar\.has-sidebar \.title\{[^}]*right:0/.test(css), 'rtl: nav bar title sits over the right sidebar');
+
+// 12. Asset URLs must be prefixed with the public base path — a missing `base`
 //     in config.mts 404s every stylesheet/script on a project Pages site.
 const rootAssetUrls = [...en.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)]
   .map((m) => m[1])
