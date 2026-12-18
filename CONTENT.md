@@ -46,9 +46,24 @@ search and the language switcher are derived automatically.
    letters = Persian source). The other language shows it as a *fallback*
    page until a translation exists.
 
-5. Optional: translate it with the AI workflow (see below) or write the
-   translation by hand in `translations/content/<lang>/<translationKey>.md`
-   and add its manifest entry (or let `translate.mjs` create it).
+5. Add a translation by putting a **sibling file next to the note** whose name
+   ends with the language code:
+
+   ```
+   C4 Model/00 - Index.md          ← English (the source note)
+   C4 Model/00 - Index-fa.md       ← Persian translation of the same note
+   ```
+
+   The sibling is *the* translation: it is shown in the `/fa/` tree at the URL
+   derived from its own file name (`…/00-index-fa.html`), the English source
+   stays at its own URL (`…/index.html`), and the language switcher links the
+   two pages together. `-<lang>` must be a language code from
+   `scripts/lib/i18n-config.mjs` (`LANGS`); the file is otherwise an ordinary
+   note (same callouts/tables/code/diagrams). The translator writes there by
+   default, so `npm run translate:run -- --lang fa --only <topic>` creates the
+   same sibling file. (A legacy overlay in `translations/content/<lang>/…` is
+   still read, but the sibling file is preferred and is where new translations
+   belong.)
 
 > Use Obsidian wikilinks (`[[Note]]`, `[[Note|alias]]`), callouts
 > (`> [!tip] Title`), tables, LaTeX (`$…$`), images (`![](path.png)`).
@@ -95,7 +110,8 @@ mostly data, concentrated in three places:
      already apply to any RTL language).
 
 3. **Translation direction** is automatic: a non-source language needs a
-   translation via `translations/content/<code>/…`; run
+   translation via a `<name>-<code>.md` sibling file next to the note (or a
+   legacy overlay under `translations/content/<code>/…`); run
 
    ```bash
    node scripts/translate.mjs plan --lang ar
@@ -157,7 +173,8 @@ LLM_MODEL=llama3.1
   format before translating everything.
 - Use `--only <topic|key|glob>` to translate a subset
   (`linux`, `linux/*`, `linux/file-system`, `*protocol*`).
-- Output goes to `translations/content/<lang>/<translationKey>.md` with
+- Output goes to the sibling file `…/<name>-<lang>.md` next to the source note
+  (a legacy `translations/content/<lang>/…` file is still accepted) with
   `translationStatus: needs-review`; nothing else is modified.
 - Re-run `npm run translate:review` and `approve` after you check the text.
 

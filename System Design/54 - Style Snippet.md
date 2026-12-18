@@ -165,6 +165,6 @@ created: 2026-11-15
 
 ---
 
-**Back to:** [[00 - Index]] · **Prev:** [[53 - Redis and the Single-Thread Question]]
+**Back to:** [[00 - Index]] · **Prev:** [[55 - Distributed Lock]]
 
 #system-design/meta

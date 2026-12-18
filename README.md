@@ -53,7 +53,7 @@ scripts/
     translator.mjs         prompt + batch + validate + save
     review.mjs             review workflow + outdated detection
     llm-client.mjs         OpenAI-compatible client (env-configured)
-translations/              COMMITTED reviewed translations
+translations/              COMMITTED reviewed translations (legacy overlay)
   manifest.json            per-document hashes + review status
   content/<lang>/…         translated Markdown overrides
 .env.example               provider configuration template
@@ -78,6 +78,21 @@ translationStatus: ok        # or "fallback" when not translated yet
 ---
 ```
 
+A translation lives **next to its note** as a sibling file whose name carries
+the language code:
+
+```
+C4 Model/00 - Index.md        ← the source note (English)
+C4 Model/00 - Index-fa.md     ← its Persian translation
+```
+
+The `-<lang>` suffix must be a code from `LANGS` in
+`scripts/lib/i18n-config.mjs`. The sibling is a full note (same callouts,
+tables, code blocks, diagrams); the pipeline pairs the two files, and the
+generated Persian page gets the URL derived from the **sibling's own name**
+(`/fa/c4-model/00-index-fa.html`), while the English source keeps
+`/en/c4-model/index.html`. The language switcher links the two pages together.
+
 ### 2. Two independent language trees
 
 `scripts/sync-docs.mjs` walks the vault and writes **both** trees:
@@ -85,14 +100,16 @@ translationStatus: ok        # or "fallback" when not translated yet
 | Language | Generated pages | `lang` / `dir` |
 | -------- | --------------- | -------------- |
 | English  | `docs/en/<topic>/<note>.md` | `en-US` / `ltr` |
-| Persian  | `docs/fa/<topic>/<note>.md` | `fa-IR` / `rtl` |
+| Persian  | `docs/fa/<topic>/<note>-fa.md` | `fa-IR` / `rtl` |
 
 For each note × language, the effective content is chosen by `resolveContent`:
 
 1. **The note is written in that language** → the note itself (native).
-2. **A translation exists** in `translations/content/<lang>/<translationKey>.md`
-   → that translation.
-3. **Otherwise** → the original text is used as a **fallback** page, flagged
+2. **A sibling translation `<name>-<lang>.md` exists** → that file (its own
+   file name gives the page URL).
+3. **Otherwise a legacy overlay** exists in
+   `translations/content/<lang>/<translationKey>.md` → that translation.
+4. **Otherwise** → the original text is used as a **fallback** page, flagged
    `translationStatus: fallback` (so the language switcher and a notice on the
    page tell the reader the translation is missing).
 

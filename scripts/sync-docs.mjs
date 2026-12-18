@@ -32,6 +32,7 @@ import {
 } from './lib/i18n-config.mjs';
 import {
   collectNotes, resolveContent, readManifest, translationState, listVaultAssets,
+  collectAllNoteFiles, splitSiblingName,
 } from './lib/content.mjs';
 import { buildReport } from './lib/review.mjs';
 
@@ -45,19 +46,44 @@ const STRICT = process.argv.includes('--strict');
 const notes = collectNotes();
 const manifest = readManifest();
 
-/** Every note in a language with its effective content. */
+// A `<name>-<lang>.md` file with no matching source note is a typo (or the
+// source was renamed) and would not appear on the site — say so loudly.
+{
+  const linked = new Set();
+  for (const n of notes) for (const t of Object.values(n.translations || {})) linked.add(t.rel);
+  const orphans = collectAllNoteFiles().filter((f) => splitSiblingName(f.fileBase).lang && !linked.has(f.rel));
+  for (const f of orphans) console.warn(`  ! translation file without a source note: ${f.rel}`);
+}
+
+/**
+ * Every note that actually exists in a language, with its effective content.
+ *
+ * A note is included only when it has content in that language: the note is
+ * written in it, or a `<name>-<lang>.md` sibling translation exists. There is
+ * no fallback page — a missing translation simply has no page in that language.
+ */
 function notesFor(lang) {
-  return notes.map((note) => ({ note, content: resolveContent(note, lang) }));
+  const out = [];
+  for (const note of notes) {
+    const content = resolveContent(note, lang);
+    if (!content) continue;
+    // The page URL comes from the file that carries the content: the note
+    // itself for its own language, or the sibling translation file (`…-fa.md`)
+    // for the translated page.
+    const source = content.source || note;
+    out.push({ note, content, page: source });
+  }
+  return out;
 }
 
 /** translationKey → { lang → { url, title, fallback } } for the language switcher */
 function buildTranslationMap(byLang) {
   const map = {};
   for (const lang of LANG_CODES) {
-    for (const { note, content } of byLang[lang]) {
+    for (const { note, content, page } of byLang[lang]) {
       if (!map[note.translationKey]) map[note.translationKey] = {};
       map[note.translationKey][lang] = {
-        url: `/${lang}/${note.urlFile}.html`,
+        url: `/${lang}/${page.urlFile}.html`,
         title: content.title,
         fallback: !!content.fallback,
       };
@@ -71,19 +97,22 @@ function buildTranslationMap(byLang) {
 // ---------------------------------------------------------------------------
 
 function buildResolver(lang, list) {
+  // `list` entries are { note, content, page }: the note carries the wikilink
+  // identity (canonical file base), the page carries the URL in this language.
   const byTranslationKey = new Map();
   const byBase = new Map();
   const byBaseLower = new Map();
-  for (const { note } of list) {
-    byTranslationKey.set(note.translationKey, note);
+  for (const item of list) {
+    const { note } = item;
+    byTranslationKey.set(note.translationKey, item);
     if (!byBase.has(note.fileBase)) byBase.set(note.fileBase, []);
-    byBase.get(note.fileBase).push(note);
+    byBase.get(note.fileBase).push(item);
     const lower = note.fileBase.toLowerCase();
     if (!byBaseLower.has(lower)) byBaseLower.set(lower, []);
-    byBaseLower.get(lower).push(note);
+    byBaseLower.get(lower).push(item);
   }
 
-  /** Find a note by an Obsidian wikilink target. */
+  /** Find a note entry by an Obsidian wikilink target. */
   function find(target, sourceNote) {
     const t = target.trim();
     if (!t) return null;
@@ -95,31 +124,31 @@ function buildResolver(lang, list) {
     if (parts.length > 1) {
       const base = parts[parts.length - 1].toLowerCase();
       const folderCmp = slugifyPath(parts.slice(0, -1).join('/'));
-      for (const { note } of list) {
-        if (note.fileBase.toLowerCase() !== base) continue;
-        if (note.topicSlug === folderCmp || note.subFolder.toLowerCase() === parts.slice(0, -1).join('/').toLowerCase()) return note;
-        if (note.urlDir === folderCmp) return note;
+      for (const item of list) {
+        if (item.note.fileBase.toLowerCase() !== base) continue;
+        if (item.note.topicSlug === folderCmp || item.note.subFolder.toLowerCase() === parts.slice(0, -1).join('/').toLowerCase()) return item;
+        if (item.note.urlDir === folderCmp) return item;
       }
     }
     // 3. plain basename — Obsidian's shortest-path form
     let candidates = byBase.get(noExt) || byBaseLower.get(noExt.toLowerCase()) || [];
     if (candidates.length === 0) {
       const norm = slugifyPath(noExt);
-      candidates = list.map((x) => x.note).filter((d) => slugifyPath(d.fileBase) === norm);
+      candidates = list.filter((x) => slugifyPath(x.note.fileBase) === norm);
     }
     if (candidates.length === 0) return null;
     if (candidates.length === 1) return candidates[0];
     return (
-      candidates.find((d) => d.subFolder === sourceNote.subFolder) ||
-      candidates.find((d) => d.topicSlug === sourceNote.topicSlug) ||
+      candidates.find((d) => d.note.subFolder === sourceNote.subFolder) ||
+      candidates.find((d) => d.note.topicSlug === sourceNote.topicSlug) ||
       candidates[0]
     );
   }
 
   /** Relative URL from one local page to another (both live under docs/<lang>/). */
-  function relativeUrl(fromNote, toNote) {
-    const fromDir = path.posix.dirname(fromNote.urlFile);
-    let rel = path.posix.relative(fromDir, toNote.urlFile);
+  function relativeUrl(fromItem, toItem) {
+    const fromDir = path.posix.dirname(fromItem.page.urlFile);
+    let rel = path.posix.relative(fromDir, toItem.page.urlFile);
     if (!rel.startsWith('.')) rel = './' + rel;
     return rel + '.html';
   }
@@ -186,7 +215,8 @@ function buildTopics(lang, list) {
     const indexItem = items.find((x) => x.note.isIndex);
     const indexBody = indexItem ? indexItem.content.body : '';
     const rawTitle = indexItem ? indexItem.content.title : folder;
-    const title = String(rawTitle).replace(/\s*[—–-]\s*Index\s*$/i, '').trim() || folder;
+    // "C4 Model — Index" (en) and "C4 Model — فهرست" (fa) both become "C4 Model".
+    const title = String(rawTitle).replace(/\s*[—–-]\s*(Index|فهرست)\s*$/u, '').trim() || folder;
     const sections = parseIndexSections(indexBody);
     const indexOrder = new Map();
     let pos = 0;
@@ -200,11 +230,11 @@ function buildTopics(lang, list) {
         if (ia !== ib) return ia - ib;
         return a.note.chapter - b.note.chapter || a.note.fileBase.localeCompare(b.note.fileBase);
       })
-      .map(({ note, content }) => ({
+      .map(({ note, content, page }) => ({
         title: content.title,
-        url: `/${lang}/${note.urlFile}.html`,
+        url: `/${lang}/${page.urlFile}.html`,
         chapter: Number.isFinite(note.chapter) ? note.chapter : null,
-        section: note.data.section || null,
+        section: content.data.section || note.data.section || null,
         style: note.isStyle,
         fileBase: note.fileBase,
         translationKey: note.translationKey,
@@ -221,7 +251,7 @@ function buildTopics(lang, list) {
       noteCount: topicNotes.filter((n) => n.chapter !== null).length || topicNotes.filter((n) => !n.style).length,
       sections: sections.map((s) => ({ title: s.title, notes: s.notes })),
       notes: topicNotes,
-      indexFile: indexItem ? `/${lang}/${indexItem.note.urlFile}.html` : `/${lang}/${topicSlug}/`,
+      indexFile: indexItem ? `/${lang}/${indexItem.page.urlFile}.html` : `/${lang}/${topicSlug}/`,
     });
   }
   return topics;
@@ -248,18 +278,19 @@ function generateLanguage(lang, list, topics, translationMap) {
     vaultAssets.map((abs) => path.relative(ROOT_SRC(), abs).split(path.sep).join('/'))
   );
 
-  for (const { note, content } of list) {
-    const outFile = path.join(DOCS, lang, ...note.urlFile.split('/')) + '.md';
+  for (const item of list) {
+    const { note, content, page } = item;
+    const outFile = path.join(DOCS, lang, ...page.urlFile.split('/')) + '.md';
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
 
     const resolveLink = (target) => {
       const hit = resolver.find(target, note);
       if (!hit) {
-        stats.unresolved.push(`${note.rel} → ${target}`);
+        stats.unresolved.push(`${page.rel} → ${target}`);
         return null;
       }
       stats.links++;
-      return resolver.relativeUrl(note, hit);
+      return resolver.relativeUrl(item, hit);
     };
 
     // Embedded media (`![[../Attachments/x.png]]`): assets are copied to
@@ -271,7 +302,7 @@ function generateLanguage(lang, list, topics, translationMap) {
         ? clean.replace(/^(\.\.\/)+/, '') // ../Attachments/x.png → Attachments/x.png
         : null;
       if (!assetRel || !assetSet.has(assetRel)) return null;
-      const fromDir = path.posix.dirname(note.urlFile);
+      const fromDir = path.posix.dirname(page.urlFile);
       const rel = path.posix.relative(fromDir, assetRel);
       stats.assets++;
       return rel.startsWith('.') ? rel : './' + rel;
@@ -280,6 +311,7 @@ function generateLanguage(lang, list, topics, translationMap) {
     const body = transformObsidian(content.body, resolveLink, resolveAsset);
 
     // Frontmatter: translated values (title etc.) + generated i18n markers.
+    const data = content.data || page.data;
     const fm = {
       title: content.title,
       outline: [2, 3],
@@ -287,8 +319,9 @@ function generateLanguage(lang, list, topics, translationMap) {
       translationKey: note.translationKey,
       translationStatus: content.fallback ? 'fallback' : 'ok',
     };
-    if (Array.isArray(note.data.tags) && note.data.tags.length) fm.tags = note.data.tags;
-    if (note.data.section) fm.section = note.data.section;
+    const tags = content.data?.tags || note.data.tags;
+    if (Array.isArray(tags) && tags.length) fm.tags = tags;
+    if (data.section) fm.section = data.section;
     // If a translation exists but is stale, flag it on the page for reviewers.
     const other = LANG_CODES.filter((c) => c !== lang);
     for (const target of other) {
@@ -308,24 +341,40 @@ function generateLanguage(lang, list, topics, translationMap) {
     fs.copyFileSync(abs, dest);
   }
 
-  // Fallback index pages for topics that have no `00 - Index.md`.
+  // Topic landing pages (`/<lang>/<topic>/`):
+  //  - a topic without a `00 - Index.md` note gets a generated table of notes
+  //  - a topic whose index note lives at a different URL (a `-fa` sibling, so
+  //    the Persian index is `00-index-fa.html` rather than `index.html`) also
+  //    gets a landing page that points at it, so `/<lang>/<topic>/` never 404s.
   for (const topic of topics) {
+    const file = path.join(DOCS, lang, topic.slug, 'index.md');
+    if (fs.existsSync(file)) continue;
     const topicItems = list.filter((x) => x.note.folder === topic.folder);
-    if (topicItems.some((x) => x.note.isIndex)) continue;
+    const indexItem = topicItems.find((x) => x.note.isIndex);
+    const head = isRtl ? 'یادداشت' : 'Note';
+    const num = '#';
+
+    if (indexItem && indexItem.page.urlFile !== `${topic.slug}/index`) {
+      const rel = path.posix.relative(topic.slug, indexItem.page.urlFile) + '.html';
+      fs.writeFileSync(
+        file,
+        `---\ntitle: ${topic.title}\noutline: [2, 3]\nlang: ${lang}\n---\n\n# ${topic.title}\n\n[${mdText(indexItem.content.title)}](./${rel})\n`,
+        'utf8'
+      );
+      continue;
+    }
+    if (indexItem) continue;
+
     const items = topicItems
       .filter((x) => !x.note.isStyle)
       .sort((a, b) => a.note.chapter - b.note.chapter || a.note.fileBase.localeCompare(b.note.fileBase));
     const rows = items
-      .map(({ note, content }) => {
+      .map(({ note, content, page }) => {
         // link from docs/<lang>/<topic>/index.md to docs/<lang>/<topic>/<sub>/…html
-        const rel = path.posix.relative(topic.slug, note.urlFile) + '.html';
+        const rel = path.posix.relative(topic.slug, page.urlFile) + '.html';
         return `| ${Number.isFinite(note.chapter) ? note.chapter : '—'} | [${mdText(content.title)}](./${rel}) |`;
       })
       .join('\n');
-    const file = path.join(DOCS, lang, topic.slug, 'index.md');
-    if (fs.existsSync(file)) continue;
-    const head = isRtl ? 'یادداشت' : 'Note';
-    const num = '#';
     fs.writeFileSync(
       file,
       `---\ntitle: ${topic.title}\noutline: [2, 3]\nlang: ${lang}\n---\n\n# ${topic.title}\n\n| ${num} | ${head} |\n| :-: | ---- |\n${rows}\n`,
