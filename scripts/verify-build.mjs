@@ -21,10 +21,40 @@ const ok = (cond, msg) => {
   if (!cond) failures++;
 };
 
-const read = (rel) => fs.readFileSync(path.join(dist, rel), 'utf8');
+/**
+ * Read a built file. A missing page is a check failure (not an uncaught
+ * exception) so the remaining checks still run and the missing path is named.
+ */
+const read = (rel) => {
+  const abs = path.join(dist, rel);
+  if (!fs.existsSync(abs)) {
+    ok(false, `missing built file: ${rel}`);
+    return '';
+  }
+  return fs.readFileSync(abs, 'utf8');
+};
 
-// 1. RTL + Persian language page
-const fa = read(path.join('fa', 'linux', '01-hostname-and-static-vs-dynamic-ip.html'));
+/**
+ * A translated note's page URL comes from the sibling file that carries the
+ * translation (`<name>-<lang>.md` → `<name>-<lang>.html`), so the fa page of
+ * an English note lives at `…-fa.html`, while a page whose content is already
+ * written in the note itself keeps its own filename (`file-system.html`).
+ */
+const switcherLinks = (html) =>
+  [...html.matchAll(/lp-lang-switch__item[^\"]*\"[^>]*href=\"([^\"]+)\"/g)].map((m) => m[1]);
+const activeItem = (html) => {
+  const m = html.match(/<a[^>]*aria-current="true"[^>]*>([A-Z]+)</);
+  return m ? m[1] : null;
+};
+/** URL the language switcher points at for `lang` (e.g. 'EN', 'FA') on a page. */
+const switchTarget = (html, lang) => {
+  const m = html.match(new RegExp(`<a[^>]*lp-lang-switch__item[^>]*hreflang="${lang}"[^>]*>`));
+  return m ? m[0].match(/href=\"([^\"]+)\"/)[1] : null;
+};
+
+// 1. RTL + Persian language page (a real fa translation: `…-fa.html`)
+const FA_HOSTNAME = path.join('fa', 'linux', '01-hostname-and-static-vs-dynamic-ip-fa.html');
+const fa = read(FA_HOSTNAME);
 ok(/<html[^>]*dir="rtl"/.test(fa), 'fa page: <html dir="rtl">');
 ok(/<html[^>]*lang="fa-IR"/.test(fa), 'fa page: <html lang="fa-IR">');
 ok(fa.includes('hreflang="en"'), 'fa page: hreflang en');
@@ -39,18 +69,27 @@ ok(/<html[^>]*dir="ltr"/.test(en), 'en page: <html dir="ltr">');
 ok(/<html[^>]*lang="en-US"/.test(en), 'en page: <html lang="en-US">');
 ok(en.includes('hreflang="fa"'), 'en page: hreflang fa');
 
-// 3. Language switcher targets
-const sw = [...fa.matchAll(/lp-lang-switch__item[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
-// The fa copy of an English note is a fallback page (English content shown):
-// the switcher highlights EN and the FA link goes to the language home
-// because no real Persian translation exists yet.
-ok(fa.includes('aria-current="true"') && /aria-current="true"[^>]*>EN</.test(fa), 'fa fallback page highlights EN (content language)');
-ok(sw.includes(based('/fa/')), `fa fallback page: FA link → language home (${sw.join(', ')})`);
+// 3. The fa translation of an English note is a REAL translation (not a
+//    fallback): the switcher highlights FA, links to the `…-fa.html` page and
+//    the EN link goes back to the English source page.
+const faSwitcher = switcherLinks(fa);
+ok(activeItem(fa) === 'FA', 'fa translated page highlights FA (content language)');
+ok(
+  faSwitcher.includes(based('/fa/linux/01-hostname-and-static-vs-dynamic-ip-fa.html')),
+  `fa translated page: switcher links to the fa page (${faSwitcher.join(', ')})`
+);
+ok(
+  faSwitcher.includes(based('/en/linux/01-hostname-and-static-vs-dynamic-ip.html')),
+  `fa translated page: switcher links to the en source page (${faSwitcher.join(', ')})`
+);
+ok(!fa.includes('lp-translation-note'), 'fa translated page: no translation notice');
 
-// 4. Persian native page whose English side is a fallback: switching to EN goes home
+// 4. A page whose content is written in Persian: the page keeps its own URL
+//    and the switcher highlights FA.
 const faNative = read(path.join('fa', 'linux', 'file-system.html'));
 ok(faNative.includes('lp-lang-switch__item'), 'fa native page has switcher');
 ok(faNative.includes(based('/fa/linux/file-system.html')), 'fa native page canonical path');
+ok(activeItem(faNative) === 'FA', 'fa native page highlights FA');
 
 // 5. Home pages
 const faHome = read(path.join('fa', 'index.html'));
@@ -69,46 +108,53 @@ ok(sitemap.includes('xhtml:link') || sitemap.includes('hreflang'), 'sitemap has 
 // 7. Root redirect
 ok(fs.existsSync(path.join(dist, 'index.html')), 'root index.html exists');
 
-// 8. Fallback note (source is English, fa translation is a fallback copy)
+// 8. The English page of a translated note: no notice, switcher returns to
+//    itself for EN and links to the `…-fa.html` translation for FA.
 const enFallback = read(path.join('en', 'linux', '01-hostname-and-static-vs-dynamic-ip.html'));
-const faFallback = read(path.join('fa', 'linux', '01-hostname-and-static-vs-dynamic-ip.html'));
-const switcherLinks = (html) =>
-  [...html.matchAll(/lp-lang-switch__item[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
 ok(!enFallback.includes('lp-translation-note'), 'en native page: no translation notice');
-ok(faFallback.includes('lp-translation-note'), 'fa fallback page: translation notice shown');
-ok(switcherLinks(enFallback).some((u) => u === based('/en/linux/01-hostname-and-static-vs-dynamic-ip.html')), 'en page switcher returns to itself for EN');
-ok(switcherLinks(faFallback).some((u) => u === based('/fa/linux/01-hostname-and-static-vs-dynamic-ip.html')), 'fa page switcher links to FA page');
+ok(activeItem(enFallback) === 'EN', 'en native page highlights EN');
+ok(
+  switcherLinks(enFallback).includes(based('/en/linux/01-hostname-and-static-vs-dynamic-ip.html')),
+  'en page switcher returns to itself for EN'
+);
+ok(
+  switcherLinks(enFallback).includes(based('/fa/linux/01-hostname-and-static-vs-dynamic-ip-fa.html')),
+  `en page switcher links to the fa translation (${switcherLinks(enFallback).join(', ')})`
+);
 
-// 9. Persian-native note: English side is a fallback → switcher highlights FA,
-//    and the EN link goes to the language home (no real English translation).
+// 9. A Persian note with no English translation: the en page is a fallback
+//    copy (the original Persian text is shown), so the switcher highlights FA
+//    and the EN link stays on the same page (the fallback English URL).
 const enOfFaNative = read(path.join('en', 'linux', 'file-system.html'));
 ok(enOfFaNative.includes('lp-translation-note'), 'en fallback page (fa-native note): notice shown');
 ok(
-  switcherLinks(enOfFaNative).includes(based('/en/')),
-  `en fallback page switcher → en home (${switcherLinks(enOfFaNative).join(', ')})`
+  switcherLinks(enOfFaNative).includes(based('/en/linux/file-system.html')),
+  'en fallback page: EN link points to the same page'
 );
 ok(
-  switcherLinks(enOfFaNative).includes(based('/en/linux/file-system.html')),
-  'en fallback page: FA content link points to the same page'
+  switcherLinks(enOfFaNative).includes(based('/en/')),
+  `en fallback page: FA link goes to the en home (${switcherLinks(enOfFaNative).join(', ')})`
 );
 // The switcher highlights the language the content is actually written in.
-const activeItem = (html) => {
-  const m = html.match(/<a[^>]*aria-current="true"[^>]*>([A-Z]+)</);
-  return m ? m[1] : null;
-};
 ok(activeItem(enOfFaNative) === 'FA', `en fallback page highlights FA (content language)`);
-ok(activeItem(enFallback) === 'EN', 'en native page highlights EN');
 
 // 10. Real translation (the sample Persian translation of "watch and wc")
-const faTranslated = read(path.join('fa', 'linux', '03-watch-and-wc.html'));
-ok(faTranslated.includes('دستورهای watch و wc'), 'fa translated page: translated title');
+const faTranslated = read(path.join('fa', 'linux', '03-watch-and-wc-fa.html'));
+ok(faTranslated.includes('watch و wc'), 'fa translated page: translated title');
 ok(!faTranslated.includes('lp-translation-note'), 'fa translated page: no notice');
 const enOfTranslated = read(path.join('en', 'linux', '03-watch-and-wc.html'));
 ok(
-  switcherLinks(enOfTranslated).includes(based('/fa/linux/03-watch-and-wc.html')),
+  switcherLinks(enOfTranslated).includes(based('/fa/linux/03-watch-and-wc-fa.html')),
   `en page switcher → translated fa page (${switcherLinks(enOfTranslated).join(', ')})`
 );
-ok(switcherLinks(faTranslated).includes(based('/en/linux/03-watch-and-wc.html')), 'fa translated page → en page');
+ok(
+  switcherLinks(faTranslated).includes(based('/en/linux/03-watch-and-wc.html')),
+  'fa translated page → en page'
+);
+ok(
+  switchTarget(faTranslated, 'fa') === based('/fa/linux/03-watch-and-wc-fa.html'),
+  'fa translated page: FA switcher item points at the `-fa` page'
+);
 
 // 11. RTL: the menu (sidebar) is docked to the right edge. VitePress's default
 //     theme positions it with physical values (left: 0 / padding-left), so
