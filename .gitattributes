@@ -1,0 +1,25 @@
+# Check every text file out as LF on all platforms.
+#
+# Source-note bodies are hashed (sha256) and stored in translations/manifest.json
+# to decide whether a translation is stale. If a Windows checkout produced CRLF
+# while the Linux CI runner produced LF, the hashes would differ and every
+# translation would flip to "outdated" on CI (and show the translation notice).
+# Forcing LF on checkout keeps the content hash identical everywhere.
+* text=auto eol=lf
+
+# Binary assets are never converted.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.avif  binary
+*.mp4   binary
+*.webm  binary
+*.ogg   binary
+*.mp3   binary
+*.wav   binary
+*.pdf   binary
+*.zip   binary
+*.woff2 binary

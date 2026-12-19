@@ -93,10 +93,15 @@ export function firstHeading(body) {
 
 /** Split raw Markdown into a frontmatter string and a body. */
 export function splitFrontmatter(raw) {
+  // Normalise BOM + line endings, then drop the blank line(s) between the
+  // frontmatter and the body. The body is hashed (sha256(note.body)) to detect
+  // stale translations, so it must be identical on CRLF (Windows) and LF
+  // (Linux) checkouts — otherwise every translation flips to "outdated" on CI.
   const text = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
   if (!m) return { frontmatter: '', body: text, hasFrontmatter: false };
-  return { frontmatter: m[1], body: text.slice(m[0].length), hasFrontmatter: true };
+  const body = text.slice(m[0].length).replace(/^\s*/, '');
+  return { frontmatter: m[1], body, hasFrontmatter: true };
 }
 
 /** Parse a translation file (frontmatter + body). */

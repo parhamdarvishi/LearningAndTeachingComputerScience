@@ -17,7 +17,7 @@
     "translate:review": "node scripts/translate.mjs review",
     "translate:approve": "node scripts/translate.mjs approve",
     "translate:reject": "node scripts/translate.mjs reject",
-    "test": "node --test scripts/lib/translator.test.mjs"
+    "test": "node --test scripts/lib/translator.test.mjs scripts/lib/frontmatter.test.mjs"
   },
   "repository": {
     "type": "git",

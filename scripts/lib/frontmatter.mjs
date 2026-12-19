@@ -5,9 +5,14 @@
  */
 
 export function parseFrontmatter(raw) {
-  const text = raw.replace(/^\uFEFF/, '');
+  // Normalise BOM + line endings FIRST. The frontmatter is usually followed
+  // by a blank line; leaving the line break (or a stray `\r`) in the body
+  // changes `sha256(body)` between a CRLF (Windows) and LF (Linux) checkout,
+  // which makes every translation flip to "outdated" on CI. The body must be
+  // byte-identical on every platform.
+  const text = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (!text.startsWith('---')) return { data: {}, body: text };
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
   if (!m) return { data: {}, body: text };
   const data = {};
   let key = null;
@@ -30,7 +35,7 @@ export function parseFrontmatter(raw) {
       data[key] = unquote(value);
     }
   }
-  return { data, body: text.slice(m[0].length) };
+  return { data, body: text.slice(m[0].length).replace(/^\n+/, '') };
 }
 
 function unquote(s) {
