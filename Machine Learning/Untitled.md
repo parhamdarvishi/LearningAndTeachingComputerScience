@@ -10,3 +10,4 @@ Correlation between feilds
 Training Set - Validation Set - Testing Set
 CRYSP
 شاخه های AI
+Training Set - Validation Set - Testing Set
