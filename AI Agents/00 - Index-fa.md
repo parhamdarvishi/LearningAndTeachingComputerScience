@@ -10,9 +10,9 @@ created: 2026-12-20
 ---
 
 > [!abstract] AI Agents — از تعریف تا معماری هفت‌لایه
-> یک مرجع کامل و فصل‌به‌فصل از یادداشت‌های **AI Agents**: از **پیدایش و تکامل AI Agentها**، از طریق **تعریف AI Agent** و **تاریخچهٔ آن**، تا **taxonomy آرکتایپ‌ها**، **AI Agent Renaissance**، **معماری هفت‌لایه**، و **frameworkها** (AutoGen، LangGraph، LlamaIndex، AutoGPT) به‌همراه **تحلیل مقایسه‌ای** و **راهنمای انتخاب**.
+> یک مرجع کامل و فصل‌به‌فصل از یادداشت‌های **AI Agents**: از **پیدایش و تکامل AI Agentها**، از طریق **تعریف AI Agent** و **تاریخچهٔ آن**، تا **taxonomy آرکتایپ‌ها**، **AI Agent Renaissance**، **معماری هفت‌لایه**، و **frameworkها** (AutoGen، LangGraph، LlamaIndex، AutoGPT) به‌همراه **تحلیل مقایسه‌ای** و **راهنمای انتخاب**، و در ادامه نگاهی عمیق به **انواع Agent** با شروع از **Reactive Agent**.
 >
-> **۹ یادداشت** · دقیقاً به ترتیب مطالب اصلی · همهٔ متن‌های فارسی به انگلیسی بازنویسی شده‌اند.
+> **۱۰ یادداشت** · دقیقاً به ترتیب مطالب اصلی · همهٔ متن‌های فارسی به انگلیسی بازنویسی شده‌اند.
 
 ---
 
@@ -45,7 +45,13 @@ created: 2026-12-20
 | 08 | [[008- Comparative Analysis of AI Agent Frameworks\|۰۸ — تحلیل مقایسه‌ای frameworkهای AI Agent]] |
 | 09 | [[009- How to select AI agent framework\|۰۹ — چگونه یک AI Agent framework انتخاب کنیم]] |
 
-## 🟨 ۴. تمرین و مفاهیم
+## 🟧 ۴. انواع Agent · `10`
+
+| # | یادداشت |
+| :-: | ---- |
+| 10 | [[010- Reactive Agent in AI with Example\|۱۰ — Reactive Agent در AI با مثال]] |
+
+## 🟨 ۵. تمرین و مفاهیم
 
 | # | یادداشت |
 | :-: | ---- |

@@ -8,9 +8,9 @@ created: 2026-12-20
 ---
 
 > [!abstract] AI Agents — from definition to the seven-layer architecture
-> A chapter-by-chapter reference of the **AI Agents** notes: from **the genesis and evolution of AI Agents**, through **defining an AI Agent** and **its history**, to the **taxonomy of archetypes**, the **AI Agent Renaissance**, the **seven-layer architecture**, and the **frameworks** (AutoGen, LangGraph, LlamaIndex, AutoGPT) with a **comparative analysis** and a **selection guide**.
+> A chapter-by-chapter reference of the **AI Agents** notes: from **the genesis and evolution of AI Agents**, through **defining an AI Agent** and **its history**, to the **taxonomy of archetypes**, the **AI Agent Renaissance**, the **seven-layer architecture**, the **frameworks** (AutoGen, LangGraph, LlamaIndex, AutoGPT) with a **comparative analysis** and a **selection guide**, and a deep dive into **agent types** starting with the **Reactive Agent**.
 >
-> **9 notes** · ordered exactly like the source material · every Persian passage translated to English.
+> **10 notes** · ordered exactly like the source material · every Persian passage translated to English.
 
 ---
 
@@ -43,7 +43,13 @@ created: 2026-12-20
 | 08 | [[008- Comparative Analysis of AI Agent Frameworks\|08 — Comparative Analysis of AI Agent Frameworks]] |
 | 09 | [[009- How to select AI agent framework\|09 — How to select AI Agent framework]] |
 
-## 🟨 4. Practice & Concepts
+## 🟧 4. Agent Types · `10`
+
+| # | Note |
+| :-: | ---- |
+| 10 | [[010- Reactive Agent in AI with Example\|10 — Reactive Agent in AI with Example]] |
+
+## 🟨 5. Practice & Concepts
 
 | # | Note |
 | :-: | ---- |
