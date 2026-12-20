@@ -1,0 +1,54 @@
+---
+title: مروری بر ML Systemها
+lang: fa
+dir: rtl
+chapter: 1
+section: مبانی
+tags:
+  - machine-learning
+  - ml
+  - foundations
+  - overview
+created: 2026-12-20
+---
+
+> [!abstract] فصل ۰۱ — مبانی
+> یک **ML system** واقعاً چیست: نه فقط الگوریتم، بلکه business requirementها، interface، data stack، منطق مدل و infrastructure پیرامون آن.
+
+# ۰۱ — مروری بر ML Systemها
+
+## از Translate تا همه‌جا
+
+در نوامبر ۲۰۱۶، Google اعلام کرد که سیستم ترجمهٔ ماشینی عصبی چندزبانه‌اش را در Google Translate قرار داده است — یکی از نخستین داستان‌های موفقیت **شبکه‌های عصبی عمیق مصنوعی** در production و در مقیاس بزرگ. به گفتهٔ Google، با این به‌روزرسانی، کیفیت ترجمه در یک جهش بیش از مجموع ۱۰ سال گذشته بهبود یافت.
+
+این موفقیت deep learning، علاقه به **machine learning (ML)** را از نو زنده کرد. از آن زمان، شرکت‌های بیشتر و بیشتری برای حل چالش‌برانگیزترین مسائلشان به ML روی آورده‌اند. تنها در پنج سال، ML راه خود را به تقریباً همهٔ جنبه‌های زندگی ما باز کرده است: چطور به اطلاعات دسترسی پیدا می‌کنیم، چطور ارتباط برقرار می‌کنیم، چطور کار می‌کنیم، چطور عشق پیدا می‌کنیم. گسترش ML آن‌قدر سریع بوده که تصور زندگی بدون آن هم‌اکنون دشوار است. بااین‌حال هنوز کاربردهای بسیاری برای ML وجود دارد که در حوزه‌هایی مثل health care، حمل‌ونقل، کشاورزی و حتی کمک به درک جهان در انتظار کشف‌اند.
+
+## سیستم، نه الگوریتم
+
+بسیاری از مردم وقتی عبارت «machine learning system» را می‌شنوند، فقط به الگوریتم‌های ML مثل logistic regression یا انواع مختلف neural network فکر می‌کنند. اما **الگوریتم تنها بخش کوچکی** از یک ML system در production است. این سیستم همچنین شامل این‌هاست:
+
+- **business requirementها** که اصلاً پروژهٔ ML را به وجود آوردند
+- **interface** جایی که کاربران و developerها با سیستم شما تعامل می‌کنند
+- **data stack**
+- **منطق** توسعه، monitoring و به‌روزرسانی مدل‌ها
+- **infrastructure** که تحویل آن منطق را ممکن می‌کند
+
+> [!important] یک خط برای یاد سپردن
+> **Machine Learning System ≠ Machine Learning Algorithm**
+
+## MLOps و ML systems design
+
+> [!info] رابطهٔ MLOps و ML systems design
+> بخش *Ops* در MLOps از DevOps می‌آید، مخفف Developments and Operations. **operationalize کردن** یک چیز یعنی آوردن آن به production، که شامل deploy، monitor و maintain کردن آن است. **MLOps** مجموعه‌ای از toolها و best practiceها برای آوردن ML به production است.
+>
+> **ML systems design** نسبت به MLOps رویکردی *سیستمی* اتخاذ می‌کند؛ یعنی یک ML system را به‌صورت holistic می‌بیند تا مطمئن شود همهٔ componentها و stakeholderهایشان می‌توانند با هم کار کنند و اهداف و requirementهای مشخص‌شده را برآورده سازند.
+
+![[Machine Learning/Attachments/ML-system.png]]
+
+ادامه با پرسش این‌که اصلاً به ML نیاز دارید یا نه: [[002- When to Use Machine Learning]].
+
+---
+
+**بعدی:** [[002- When to Use Machine Learning]] · **فهرست:** [[00 - Index]]
+
+#machine-learning/foundations
