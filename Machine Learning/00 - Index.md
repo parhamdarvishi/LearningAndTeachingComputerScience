@@ -8,9 +8,9 @@ created: 2026-12-20
 ---
 
 > [!abstract] Machine Learning — the systems view
-> A chapter-by-chapter reference of the **Machine Learning** notes: from **what an ML system actually is**, through **when to use ML** (and when *not* to), to the **computational priorities** of research vs. production, and finally **ML systems versus traditional software**.
+> A chapter-by-chapter reference of the **Machine Learning** notes: from **what an ML system actually is**, through **when to use ML** (and when *not* to), to the **computational priorities** of research vs. production, **ML systems versus traditional software**, the **supervision families** (supervised, unsupervised, semisupervised, reinforcement), and the **classification axes** (batch vs. online, instance-based vs. model-based).
 >
-> **4 notes** · ordered exactly like the source material · every Persian passage translated to English.
+> **12 notes** · ordered exactly like the source material · every Persian passage translated to English.
 
 ---
 
@@ -27,6 +27,29 @@ created: 2026-12-20
 | 02 | [[002- When to Use Machine Learning\|02 — When to Use Machine Learning]] |
 | 03 | [[003- Computational priorities\|03 — Computational Priorities]] |
 | 04 | [[004- Machine Learning Systems Versus Traditional Software\|04 — ML Systems vs Traditional Software]] |
+
+## 🟩 Types of Machine Learning Systems · `05 – 08, 10`
+
+| # | Note |
+| :-: | ---- |
+| 05 | [[005- Types of Machine Learning Systems\|05 — Types of Machine Learning Systems]] |
+| 06 | [[006- Supervised learning\|06 — Supervised Learning]] |
+| 07 | [[007- Unsupervised learning\|07 — Unsupervised Learning]] |
+| 08 | [[008- Semisupervised learning\|08 — Semisupervised Learning]] |
+| 10 | [[010- Reinforcement Learning\|10 — Reinforcement Learning]] |
+
+## 🟦 Classification Axes · `11 – 12`
+
+| # | Note |
+| :-: | ---- |
+| 11 | [[011- classify Machine Learning systems (2)\|11 — Batch vs. Online Learning]] |
+| 12 | [[012- Classify Machine Learning systems (3)\|12 — Instance-based vs. Model-based]] |
+
+## 🟨 Practice
+
+| # | Note |
+| :-: | ---- |
+| — | [[Interview Questions]] *(question bank)* |
 
 ## ⬛ Appendix
 

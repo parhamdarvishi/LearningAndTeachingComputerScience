@@ -10,9 +10,9 @@ created: 2026-12-20
 ---
 
 > [!abstract] Machine Learning — نگاه سیستمی
-> یک مرجع کامل و فصل‌به‌فصل از یادداشت‌های **Machine Learning**: از **اینکه یک ML system واقعاً چیست**، از راه **چه زمانی از ML استفاده کنیم** (و چه زمانی *نه*)، تا **اولویت‌های محاسباتی** در research در برابر production، و در پایان **تفاوت ML systemها با software سنتی**.
+> یک مرجع کامل و فصل‌به‌فصل از یادداشت‌های **Machine Learning**: از **اینکه یک ML system واقعاً چیست**، از راه **چه زمانی از ML استفاده کنیم** (و چه زمانی *نه*)، تا **اولویت‌های محاسباتی** در research در برابر production، **تفاوت ML systemها با software سنتی**، **خانواده‌های supervision** (supervised، unsupervised، semisupervised، reinforcement) و **محورهای دسته‌بندی** (batch در برابر online، instance-based در برابر model-based).
 >
-> **۴ یادداشت** · دقیقاً به ترتیب مطالب اصلی · همهٔ متن‌های فارسی به انگلیسی بازنویسی شده‌اند.
+> **۱۲ یادداشت** · دقیقاً به ترتیب مطالب اصلی · همهٔ متن‌های فارسی به انگلیسی بازنویسی شده‌اند.
 
 ---
 
@@ -29,6 +29,29 @@ created: 2026-12-20
 | 02 | [[002- When to Use Machine Learning\|۰۲ — چه زمانی از ML استفاده کنیم]] |
 | 03 | [[003- Computational priorities\|۰۳ — اولویت‌های محاسباتی]] |
 | 04 | [[004- Machine Learning Systems Versus Traditional Software\|۰۴ — ML Systemها در برابر Software سنتی]] |
+
+## 🟩 انواع ML Systemها · `05 – 08, 10`
+
+| # | یادداشت |
+| :-: | ---- |
+| 05 | [[005- Types of Machine Learning Systems\|۰۵ — انواع ML Systemها]] |
+| 06 | [[006- Supervised learning\|۰۶ — Supervised Learning]] |
+| 07 | [[007- Unsupervised learning\|۰۷ — Unsupervised Learning]] |
+| 08 | [[008- Semisupervised learning\|۰۸ — Semisupervised Learning]] |
+| 10 | [[010- Reinforcement Learning\|۱۰ — Reinforcement Learning]] |
+
+## 🟦 محورهای دسته‌بندی · `11 – 12`
+
+| # | یادداشت |
+| :-: | ---- |
+| 11 | [[011- classify Machine Learning systems (2)\|۱۱ — Batch در برابر Online]] |
+| 12 | [[012- Classify Machine Learning systems (3)\|۱۲ — Instance-based در برابر Model-based]] |
+
+## 🟨 تمرین
+
+| # | یادداشت |
+| :-: | ---- |
+| — | [[Interview Questions]] *(بانک سؤال)* |
 
 ## ⬛ پیوست
 

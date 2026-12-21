@@ -43,6 +43,22 @@ Many people, when they hear “machine learning system,” think of just the ML 
 
 ![[Machine Learning/Attachments/ML-system.png]]
 
+## What Is Machine Learning?
+
+Machine Learning is the science (and art) of programming computers so they can learn from data.
+
+Here is a slightly more general definition:
+
+> [!quote] Arthur Samuel, 1959
+> [Machine Learning is the] field of study that gives computers the ability to learn without being explicitly programmed.
+
+And a more engineering-oriented one:
+
+> [!quote] Tom Mitchell, 1997
+> A computer program is said to learn from **experience E** with respect to some **task T** and some **performance measure P**, if its performance on T, as measured by P, improves with experience E.
+
+For example, your spam filter is a Machine Learning program that can learn to flag spam given examples of spam emails (e.g., flagged by users) and examples of regular (nonspam, also called “ham”) emails. The examples that the system uses to learn are called the **training set**. Each training example is called a **training instance** (or sample). In this case, the task T is to flag spam for new emails, the experience E is the training data, and the performance measure P needs to be defined; for example, you can use the ratio of correctly classified emails. This particular performance measure is called **accuracy** and it is often used in classification tasks.
+
 Continue with the question of whether you need ML at all: [[002- When to Use Machine Learning]].
 
 ---
